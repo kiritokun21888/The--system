@@ -1,0 +1,1595 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+<title>THE SYSTEM — Arise</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;800;900&family=Orbitron:wght@400;500;700;900&family=Rajdhani:wght@300;400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+<script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+<script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+<style>
+:root{
+  --bg-0:#04030a; --bg-1:#0a0818; --bg-2:#11102a; --bg-3:#1a1840;
+  --accent:#22d3ee; --accent-glow:rgba(34,211,238,.55); --accent-soft:rgba(34,211,238,.15);
+  --purple:#a855f7; --purple-glow:rgba(168,85,247,.5);
+  --gold:#fbbf24; --crimson:#f43f5e; --emerald:#10b981; --rose:#fb7185;
+  --text:#e7ecff; --muted:#7e87b3; --dim:#4a527a;
+  --border:rgba(34,211,238,.25); --border-strong:rgba(34,211,238,.55);
+  --card:linear-gradient(160deg,rgba(17,16,42,.85),rgba(10,8,24,.92));
+  --rank-E:#9ca3af; --rank-D:#34d399; --rank-C:#60a5fa; --rank-B:#a78bfa; --rank-A:#f59e0b; --rank-S:#f43f5e; --rank-SS:#ec4899; --rank-SSS:#fbbf24;
+  --shadow-glow:0 0 24px rgba(34,211,238,.3),0 0 60px rgba(34,211,238,.15);
+}
+[data-theme="azure"]{--accent:#3b82f6;--accent-glow:rgba(59,130,246,.55);--accent-soft:rgba(59,130,246,.15);--border:rgba(59,130,246,.3);--border-strong:rgba(59,130,246,.55);}
+[data-theme="crimson"]{--accent:#ef4444;--accent-glow:rgba(239,68,68,.55);--accent-soft:rgba(239,68,68,.15);--border:rgba(239,68,68,.3);--border-strong:rgba(239,68,68,.55);}
+[data-theme="matrix"]{--accent:#22c55e;--accent-glow:rgba(34,197,94,.55);--accent-soft:rgba(34,197,94,.15);--border:rgba(34,197,94,.3);--border-strong:rgba(34,197,94,.55);}
+[data-theme="frost"]{--accent:#7dd3fc;--accent-glow:rgba(125,211,252,.55);--accent-soft:rgba(125,211,252,.15);--border:rgba(125,211,252,.3);--border-strong:rgba(125,211,252,.55);}
+[data-theme="void"]{--accent:#c084fc;--accent-glow:rgba(192,132,252,.55);--accent-soft:rgba(192,132,252,.15);--border:rgba(192,132,252,.3);--border-strong:rgba(192,132,252,.55);}
+[data-theme="blood"]{--accent:#dc2626;--accent-glow:rgba(220,38,38,.55);--accent-soft:rgba(220,38,38,.15);--border:rgba(220,38,38,.3);--border-strong:rgba(220,38,38,.55);--bg-0:#0a0203;--bg-1:#1a0507;}
+[data-theme="ethereal"]{--accent:#f0abfc;--accent-glow:rgba(240,171,252,.55);--accent-soft:rgba(240,171,252,.15);--border:rgba(240,171,252,.3);--border-strong:rgba(240,171,252,.55);}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--bg-0);color:var(--text);font-family:'Rajdhani',sans-serif;min-height:100vh;overflow-x:hidden;-webkit-tap-highlight-color:transparent}
+body{background:
+  radial-gradient(ellipse 120% 60% at 50% 0%,rgba(34,211,238,.08),transparent 60%),
+  radial-gradient(ellipse 80% 40% at 90% 100%,rgba(168,85,247,.06),transparent 60%),
+  linear-gradient(180deg,#04030a,#0a0818);
+  background-attachment:fixed;}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:1;background:
+  repeating-linear-gradient(0deg,transparent 0px,transparent 3px,rgba(34,211,238,.02) 3px,rgba(34,211,238,.02) 4px);}
+.particles{position:fixed;inset:0;pointer-events:none;z-index:2;overflow:hidden}
+.particle{position:absolute;width:2px;height:2px;background:var(--accent);border-radius:50%;box-shadow:0 0 6px var(--accent);opacity:0;animation:float-up 12s linear infinite}
+@keyframes float-up{0%{transform:translateY(110vh) translateX(0);opacity:0}10%{opacity:.6}90%{opacity:.6}100%{transform:translateY(-10vh) translateX(30px);opacity:0}}
+.app{position:relative;z-index:5;min-height:100vh;max-width:1100px;margin:0 auto;padding:0 0 110px}
+.font-display{font-family:'Cinzel',serif;letter-spacing:.08em}
+.font-mono{font-family:'Share Tech Mono',monospace}
+.font-tech{font-family:'Orbitron',sans-serif;letter-spacing:.06em}
+.glow{text-shadow:0 0 10px var(--accent-glow),0 0 24px var(--accent-glow)}
+.glow-soft{text-shadow:0 0 8px var(--accent-glow)}
+/* HEADER */
+.topbar{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);background:rgba(4,3,10,.78);border-bottom:1px solid var(--border);padding:10px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.logo{display:flex;align-items:center;gap:8px;font-family:'Orbitron',sans-serif;letter-spacing:.18em;color:var(--accent);font-weight:700;font-size:14px}
+.logo .dot{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 12px var(--accent),0 0 20px var(--accent);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+.status-pill{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border:1px solid var(--border-strong);border-radius:4px;font-family:'Orbitron',sans-serif;font-size:10px;letter-spacing:.16em;color:var(--accent);background:var(--accent-soft);text-transform:uppercase}
+.save-state{font-size:10px;color:var(--muted);font-family:'Share Tech Mono',monospace;letter-spacing:.1em;text-transform:uppercase;min-width:60px;text-align:right}
+.save-state.saving{color:var(--gold)}
+.save-state.saved{color:var(--emerald)}
+/* HERO CARD */
+.hero{margin:14px;padding:18px;background:var(--card);border:1px solid var(--border);border-radius:8px;position:relative;overflow:hidden;box-shadow:var(--shadow-glow)}
+.hero::before{content:"";position:absolute;inset:-2px;background:linear-gradient(135deg,var(--accent),transparent 30%,transparent 70%,var(--purple));border-radius:8px;z-index:-1;opacity:.4}
+.hero .corner{position:absolute;width:18px;height:18px;border:2px solid var(--accent)}
+.hero .c-tl{top:6px;left:6px;border-right:none;border-bottom:none}
+.hero .c-tr{top:6px;right:6px;border-left:none;border-bottom:none}
+.hero .c-bl{bottom:6px;left:6px;border-right:none;border-top:none}
+.hero .c-br{bottom:6px;right:6px;border-left:none;border-top:none}
+.hero-row{display:flex;align-items:center;gap:14px}
+.avatar-frame{width:74px;height:74px;border-radius:50%;border:2px solid var(--accent);padding:3px;background:radial-gradient(circle,var(--accent-soft),transparent);box-shadow:0 0 18px var(--accent-glow);position:relative;flex-shrink:0}
+.avatar-frame .rune-ring{position:absolute;inset:-8px;border:1px dashed var(--border-strong);border-radius:50%;animation:spin 18s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.avatar-frame svg,.avatar-frame img{width:100%;height:100%;border-radius:50%;display:block;object-fit:cover;background:var(--bg-2)}
+.hero-name{font-family:'Cinzel',serif;font-weight:800;font-size:22px;line-height:1.1;color:#fff;letter-spacing:.04em}
+.hero-handle{font-family:'Share Tech Mono',monospace;color:var(--muted);font-size:12px;margin-top:2px}
+.hero-title{display:inline-block;margin-top:4px;font-family:'Orbitron',sans-serif;font-size:10px;letter-spacing:.16em;color:var(--accent);padding:2px 8px;border:1px solid var(--border);border-radius:3px}
+.lvl-row{display:flex;justify-content:space-between;align-items:flex-end;margin-top:14px;font-family:'Orbitron',sans-serif;font-size:11px;letter-spacing:.14em;color:var(--muted)}
+.lvl-row b{color:var(--accent);font-weight:700;font-size:13px}
+.xp-bar{height:8px;background:rgba(34,211,238,.08);border:1px solid var(--border);border-radius:99px;overflow:hidden;margin-top:6px;position:relative}
+.xp-fill{height:100%;background:linear-gradient(90deg,var(--accent),#a855f7);box-shadow:0 0 12px var(--accent-glow);transition:width .6s cubic-bezier(.4,.0,.2,1)}
+.xp-bar::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0,transparent 8px,rgba(0,0,0,.2) 8px,rgba(0,0,0,.2) 9px)}
+.mini-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px}
+.mini-stat{padding:8px 6px;background:rgba(34,211,238,.04);border:1px solid var(--border);border-radius:6px;text-align:center}
+.mini-stat .l{font-family:'Share Tech Mono',monospace;font-size:9px;letter-spacing:.12em;color:var(--muted);text-transform:uppercase}
+.mini-stat .v{font-family:'Orbitron',sans-serif;font-weight:700;font-size:15px;color:#fff;margin-top:2px}
+/* RANKS */
+.rank-badge{display:inline-block;padding:2px 7px;border:1px solid currentColor;border-radius:3px;font-family:'Orbitron',sans-serif;font-size:10px;font-weight:700;letter-spacing:.12em}
+.rank-E{color:var(--rank-E)} .rank-D{color:var(--rank-D)} .rank-C{color:var(--rank-C)} .rank-B{color:var(--rank-B)} .rank-A{color:var(--rank-A)} .rank-S{color:var(--rank-S)} .rank-SS{color:var(--rank-SS)} .rank-SSS{color:var(--rank-SSS)}
+/* SECTION */
+.section{margin:18px 14px}
+.section-title{font-family:'Cinzel',serif;font-weight:800;font-size:18px;letter-spacing:.06em;display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.section-title .stripe{flex:1;height:1px;background:linear-gradient(90deg,var(--accent),transparent)}
+.eyebrow{font-family:'Orbitron',sans-serif;font-size:10px;letter-spacing:.24em;color:var(--accent);text-transform:uppercase;margin-bottom:4px}
+.h1-display{font-family:'Cinzel',serif;font-weight:900;font-size:30px;line-height:1;letter-spacing:.02em;color:#fff;margin-bottom:8px}
+.h1-display em{font-style:normal;color:var(--accent);text-shadow:0 0 14px var(--accent-glow)}
+.subtitle{color:var(--muted);font-size:14px;line-height:1.5;max-width:560px}
+/* CARDS */
+.card{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:14px;position:relative;overflow:hidden}
+.card-c{position:absolute;width:14px;height:14px;border:2px solid var(--accent)}
+.card-c.br{bottom:4px;right:4px;border-left:none;border-top:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:10px 14px;background:transparent;border:1px solid var(--border-strong);color:var(--accent);font-family:'Orbitron',sans-serif;letter-spacing:.12em;font-size:12px;font-weight:600;text-transform:uppercase;border-radius:5px;cursor:pointer;transition:all .2s;position:relative;overflow:hidden}
+.btn:hover{background:var(--accent-soft);box-shadow:0 0 16px var(--accent-glow)}
+.btn:disabled{opacity:.35;cursor:not-allowed}
+.btn-primary{background:linear-gradient(135deg,var(--accent),var(--purple));color:#000;border-color:transparent;font-weight:700}
+.btn-primary:hover{box-shadow:0 0 28px var(--accent-glow),0 0 50px var(--purple-glow)}
+.btn-danger{border-color:var(--crimson);color:var(--crimson)}
+.btn-danger:hover{background:rgba(244,63,94,.1)}
+.btn-sm{padding:5px 9px;font-size:10px}
+.input,.textarea,.select{width:100%;padding:9px 11px;background:rgba(4,3,10,.6);border:1px solid var(--border);color:var(--text);border-radius:5px;font-family:'Rajdhani',sans-serif;font-size:14px;outline:none;transition:border .2s}
+.input:focus,.textarea:focus,.select:focus{border-color:var(--accent-glow);box-shadow:0 0 0 2px var(--accent-soft)}
+.textarea{font-family:'Share Tech Mono',monospace;font-size:13px;min-height:80px;resize:vertical}
+label{display:block;font-family:'Orbitron',sans-serif;font-size:10px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase;margin-bottom:4px}
+/* QUEST */
+.quest{display:flex;align-items:center;gap:12px;padding:12px;background:var(--card);border:1px solid var(--border);border-left:3px solid var(--accent);border-radius:6px;margin-bottom:8px;transition:all .2s;position:relative;overflow:hidden}
+.quest.done{opacity:.55;border-left-color:var(--emerald);background:linear-gradient(90deg,rgba(16,185,129,.06),transparent)}
+.quest.done .qname{text-decoration:line-through;color:var(--muted)}
+.qsym{width:38px;height:38px;background:rgba(34,211,238,.08);border:1px solid var(--border);border-radius:6px;display:flex;align-items:center;justify-content:center;font-family:'Orbitron',sans-serif;font-weight:700;font-size:16px;color:var(--accent);flex-shrink:0}
+.qbody{flex:1;min-width:0}
+.qname{font-weight:600;font-size:15px;color:#fff}
+.qmeta{display:flex;gap:6px;margin-top:3px;font-size:11px;color:var(--muted);align-items:center;font-family:'Share Tech Mono',monospace;letter-spacing:.08em}
+.qtag{padding:1px 6px;background:var(--accent-soft);border-radius:3px;font-size:10px;color:var(--accent);letter-spacing:.1em}
+.qcheck{width:28px;height:28px;border-radius:50%;border:2px solid var(--border-strong);display:flex;align-items:center;justify-content:center;cursor:pointer;background:transparent;color:var(--accent);transition:all .15s;flex-shrink:0}
+.qcheck:hover{transform:scale(1.1);box-shadow:0 0 14px var(--accent-glow)}
+.qcheck.checked{background:var(--accent);border-color:var(--accent);color:#000}
+.rewarded-badge{font-family:'Orbitron',sans-serif;font-size:9px;letter-spacing:.16em;color:var(--emerald);padding:1px 5px;border:1px solid var(--emerald);border-radius:3px}
+/* TABS */
+.tabs{display:flex;gap:6px;margin:0 14px 14px;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{padding:7px 14px;background:transparent;border:1px solid var(--border);color:var(--muted);font-family:'Orbitron',sans-serif;font-size:11px;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;border-radius:4px;white-space:nowrap;transition:all .2s}
+.tab.active{background:var(--accent-soft);color:var(--accent);border-color:var(--accent-glow);box-shadow:0 0 12px var(--accent-glow)}
+/* NAVBAR */
+.navbar{position:fixed;bottom:0;left:0;right:0;z-index:60;background:rgba(4,3,10,.92);backdrop-filter:blur(20px);border-top:1px solid var(--border);padding:10px 6px calc(10px + env(safe-area-inset-bottom));display:flex;justify-content:space-around}
+.nav-btn{flex:1;background:none;border:none;color:var(--muted);font-family:'Orbitron',sans-serif;font-size:9px;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px;transition:color .2s;position:relative}
+.nav-btn.active{color:var(--accent);text-shadow:0 0 10px var(--accent-glow)}
+.nav-btn.active::before{content:"";position:absolute;top:-11px;left:30%;right:30%;height:2px;background:var(--accent);box-shadow:0 0 8px var(--accent)}
+.nav-icon{font-family:'Orbitron',sans-serif;font-weight:900;font-size:16px}
+/* MODAL */
+.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.85);backdrop-filter:blur(8px);z-index:100;display:flex;align-items:center;justify-content:center;padding:20px;animation:fade .2s}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.modal{background:var(--bg-1);border:1px solid var(--border-strong);border-radius:10px;padding:22px;max-width:480px;width:100%;max-height:88vh;overflow-y:auto;position:relative;box-shadow:0 0 50px var(--accent-glow)}
+.modal h2{font-family:'Cinzel',serif;font-size:20px;letter-spacing:.04em;margin-bottom:6px}
+.modal-close{position:absolute;top:10px;right:10px;background:none;border:none;color:var(--muted);font-size:24px;cursor:pointer;line-height:1;width:32px;height:32px;border-radius:50%}
+.modal-close:hover{color:var(--accent);background:var(--accent-soft)}
+/* LEVEL UP OVERLAY */
+.lvlup{position:fixed;inset:0;z-index:200;background:radial-gradient(circle at center,rgba(34,211,238,.4),rgba(4,3,10,.96) 60%);display:flex;align-items:center;justify-content:center;flex-direction:column;animation:fade .3s}
+.lvlup .rays{position:absolute;inset:0;background:conic-gradient(from 0deg,transparent 0deg,var(--accent) 5deg,transparent 10deg,transparent 30deg,var(--accent) 35deg,transparent 40deg,transparent 60deg,var(--accent) 65deg,transparent 70deg,transparent 90deg,var(--accent) 95deg,transparent 100deg,transparent 360deg);opacity:.15;animation:spin 6s linear infinite}
+.lvlup-text{position:relative;text-align:center}
+.lvlup-text .a{font-family:'Cinzel',serif;font-weight:900;font-size:80px;color:#fff;text-shadow:0 0 30px var(--accent),0 0 60px var(--accent),0 0 100px var(--purple);animation:zoom-pulse 1s ease-out}
+@keyframes zoom-pulse{0%{transform:scale(.3);opacity:0}50%{transform:scale(1.1)}100%{transform:scale(1);opacity:1}}
+.lvlup-text .b{font-family:'Orbitron',sans-serif;font-size:14px;letter-spacing:.4em;color:var(--accent);margin-top:8px;text-shadow:0 0 12px var(--accent-glow)}
+.lvlup-text .lv{font-family:'Orbitron',sans-serif;font-size:120px;font-weight:900;color:var(--accent);text-shadow:0 0 40px var(--accent),0 0 80px var(--accent);line-height:1;margin-top:8px}
+.spark{position:absolute;width:4px;height:4px;background:#fff;border-radius:50%;box-shadow:0 0 8px var(--accent);animation:spark-fly .8s ease-out forwards}
+@keyframes spark-fly{0%{transform:translate(0,0);opacity:1}100%{transform:translate(var(--dx),var(--dy));opacity:0}}
+/* DUNGEON */
+.gate{position:relative;border:1px solid var(--border);border-radius:8px;overflow:hidden;cursor:pointer;height:160px;background:#0a0818;transition:all .25s}
+.gate:hover{transform:translateY(-2px);box-shadow:0 8px 30px var(--accent-glow)}
+.gate.locked{opacity:.4;cursor:not-allowed}
+.gate.cooldown{cursor:not-allowed}
+.gate-bg{position:absolute;inset:0;background-size:cover;background-position:center;opacity:.55;filter:saturate(1.2)}
+.gate-overlay{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.2),rgba(4,3,10,.92))}
+.gate-content{position:absolute;inset:0;padding:12px;display:flex;flex-direction:column;justify-content:space-between;z-index:2}
+.gate-rank{align-self:flex-start;padding:3px 10px;background:rgba(0,0,0,.7);border:1px solid currentColor;border-radius:4px;font-family:'Orbitron',sans-serif;font-weight:900;font-size:14px;letter-spacing:.16em}
+.gate-name{font-family:'Cinzel',serif;font-weight:700;font-size:17px;color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.9)}
+.gate-info{font-family:'Share Tech Mono',monospace;font-size:10px;letter-spacing:.12em;color:var(--accent);margin-top:2px;text-transform:uppercase}
+.gate-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:480px){.gate-grid{grid-template-columns:1fr}}
+/* CHALLENGE */
+.chal-screen{position:fixed;inset:0;background:radial-gradient(ellipse at center,rgba(34,211,238,.1),#04030a 70%);z-index:150;overflow-y:auto;padding:20px 14px 30px}
+.chal-bar{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid var(--border)}
+.chal-bar .boss{font-family:'Cinzel',serif;font-weight:700;font-size:14px}
+.boss-splash{position:relative;height:200px;border-radius:8px;overflow:hidden;margin-bottom:14px;border:1px solid var(--border)}
+.boss-splash img{width:100%;height:100%;object-fit:cover;filter:saturate(1.2) brightness(.8)}
+.boss-splash .ov{position:absolute;inset:0;background:linear-gradient(180deg,transparent,rgba(4,3,10,.95));display:flex;flex-direction:column;justify-content:flex-end;padding:14px}
+.chal-step{font-family:'Orbitron',sans-serif;font-size:11px;letter-spacing:.16em;color:var(--accent);margin-bottom:6px}
+.timer{font-family:'Orbitron',sans-serif;font-size:28px;font-weight:900;color:var(--accent);text-shadow:0 0 16px var(--accent-glow);text-align:center;letter-spacing:.08em}
+.mem-grid{display:grid;gap:6px;margin:20px auto;max-width:280px}
+.mem-cell{aspect-ratio:1;background:rgba(34,211,238,.05);border:1px solid var(--border);border-radius:4px;cursor:pointer;transition:all .15s}
+.mem-cell.lit{background:var(--accent);box-shadow:0 0 14px var(--accent-glow)}
+.mem-cell.guess{background:var(--purple);border-color:var(--purple)}
+.mem-cell.correct{background:var(--emerald);border-color:var(--emerald)}
+.mem-cell.wrong{background:var(--crimson);border-color:var(--crimson)}
+.type-text{font-family:'Share Tech Mono',monospace;font-size:16px;line-height:1.6;padding:14px;background:rgba(0,0,0,.5);border:1px solid var(--border);border-radius:6px;margin-bottom:10px;letter-spacing:.02em}
+.type-text .ok{color:var(--emerald)}
+.type-text .bad{color:var(--crimson);text-decoration:underline}
+.type-text .cur{background:var(--accent);color:#000}
+.react-field{position:relative;height:340px;background:rgba(34,211,238,.03);border:1px solid var(--border);border-radius:8px;overflow:hidden;margin:14px 0}
+.react-target{position:absolute;width:44px;height:44px;border-radius:50%;background:radial-gradient(circle,var(--accent),transparent 70%);border:2px solid var(--accent);box-shadow:0 0 20px var(--accent-glow);cursor:pointer;animation:react-pop .3s ease-out}
+@keyframes react-pop{from{transform:scale(0)}to{transform:scale(1)}}
+/* LOOT POPUP */
+.loot-pop{position:fixed;bottom:90px;left:50%;transform:translateX(-50%);z-index:120;padding:14px 24px;background:linear-gradient(135deg,var(--bg-1),var(--bg-2));border:2px solid var(--accent);border-radius:8px;text-align:center;animation:loot-in .4s ease-out;box-shadow:0 0 30px var(--accent-glow),0 0 60px var(--accent-glow)}
+@keyframes loot-in{from{transform:translateX(-50%) translateY(40px);opacity:0}to{transform:translateX(-50%) translateY(0);opacity:1}}
+.loot-tier{font-family:'Orbitron',sans-serif;font-weight:900;font-size:11px;letter-spacing:.24em;margin-bottom:4px}
+.tier-common{color:var(--rank-E)} .tier-rare{color:var(--rank-C)} .tier-epic{color:var(--purple)} .tier-legendary{color:var(--gold)} .tier-mythic{color:var(--rose)}
+/* RADAR */
+.radar-wrap{position:relative;width:280px;height:280px;margin:0 auto}
+/* FLOAT XP */
+.xp-float{position:fixed;z-index:90;font-family:'Orbitron',sans-serif;font-weight:900;font-size:24px;color:var(--accent);text-shadow:0 0 14px var(--accent-glow);pointer-events:none;animation:xp-up 1.2s ease-out forwards}
+@keyframes xp-up{0%{opacity:0;transform:translateY(0) scale(.6)}20%{opacity:1;transform:translateY(-20px) scale(1.1)}100%{opacity:0;transform:translateY(-80px) scale(.9)}}
+/* SKILL TREE */
+.tree-branch{padding:10px;background:rgba(34,211,238,.03);border:1px solid var(--border);border-radius:6px;margin-bottom:10px}
+.tree-branch h4{font-family:'Orbitron',sans-serif;font-size:12px;letter-spacing:.16em;color:var(--accent);margin-bottom:8px;text-transform:uppercase}
+.tree-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.tree-node{padding:8px;background:rgba(0,0,0,.4);border:1px solid var(--border);border-radius:5px;cursor:pointer;transition:all .2s;text-align:center;position:relative}
+.tree-node:hover{border-color:var(--accent)}
+.tree-node.owned{background:var(--accent-soft);border-color:var(--accent);box-shadow:0 0 12px var(--accent-glow)}
+.tree-node.locked{opacity:.35;cursor:not-allowed}
+.tree-node .nm{font-family:'Orbitron',sans-serif;font-size:9px;letter-spacing:.1em;color:#fff;margin-top:3px}
+.tree-node .sym{font-family:'Cinzel',serif;font-weight:900;font-size:18px;color:var(--accent)}
+/* SHADOW CARD */
+.shadow-card{position:relative;height:120px;border-radius:6px;overflow:hidden;border:1px solid var(--border)}
+.shadow-card img{width:100%;height:100%;object-fit:cover;filter:saturate(.6) brightness(.7) hue-rotate(220deg)}
+.shadow-card .ov{position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(4,3,10,.9));padding:8px;display:flex;flex-direction:column;justify-content:flex-end}
+.shadow-card .nm{font-family:'Cinzel',serif;font-weight:700;font-size:12px;color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.9)}
+.shadow-card .or{font-family:'Share Tech Mono',monospace;font-size:9px;color:var(--accent);letter-spacing:.1em}
+/* CHAT */
+.chat-msg{margin-bottom:10px;display:flex;gap:8px}
+.chat-msg.user{justify-content:flex-end}
+.chat-bubble{max-width:78%;padding:10px 12px;border-radius:8px;font-size:14px;line-height:1.45;font-family:'Share Tech Mono',monospace}
+.chat-msg.user .chat-bubble{background:linear-gradient(135deg,var(--accent),var(--purple));color:#000;font-weight:500}
+.chat-msg.assistant .chat-bubble{background:rgba(34,211,238,.06);border:1px solid var(--border);color:var(--text);white-space:pre-wrap}
+/* FINANCE */
+.fin-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.fin-card{padding:14px;border:1px solid var(--border);border-radius:8px;background:var(--card);position:relative;overflow:hidden}
+.fin-card .l{font-family:'Orbitron',sans-serif;font-size:11px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase;display:flex;align-items:center;gap:6px}
+.fin-card .v{font-family:'Orbitron',sans-serif;font-weight:900;font-size:28px;margin-top:4px;letter-spacing:.04em}
+.fin-card.income .v{color:var(--emerald)}
+.fin-card.expense .v{color:var(--rose)}
+.fin-card.balance .v{color:var(--accent)}
+.fin-card.savings .v{color:var(--purple)}
+/* THEME PICKER */
+.theme-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.theme-tile{padding:10px;border:1px solid var(--border);border-radius:6px;cursor:pointer;text-align:center;transition:all .2s;background:rgba(0,0,0,.3)}
+.theme-tile.active{border-color:var(--accent);box-shadow:0 0 14px var(--accent-glow)}
+.theme-swatch{width:100%;height:24px;border-radius:4px;margin-bottom:6px}
+/* DIFFICULTY */
+.diff-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.diff-pick{padding:8px;border:1px solid var(--border);border-radius:5px;background:rgba(0,0,0,.3);cursor:pointer;text-align:center;font-family:'Orbitron',sans-serif;font-size:11px;letter-spacing:.12em}
+.diff-pick.active{border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}
+/* MISC */
+.divider{height:1px;background:linear-gradient(90deg,transparent,var(--border-strong),transparent);margin:14px 0}
+.hint{font-family:'Share Tech Mono',monospace;color:var(--muted);font-size:11px;line-height:1.5;letter-spacing:.04em}
+.combo-flash{position:fixed;top:80px;left:50%;transform:translateX(-50%);z-index:100;padding:8px 18px;border:1px solid var(--accent);background:var(--accent-soft);border-radius:6px;font-family:'Orbitron',sans-serif;font-size:14px;font-weight:700;color:var(--accent);letter-spacing:.16em;text-shadow:0 0 10px var(--accent);animation:combo-in .3s ease-out}
+@keyframes combo-in{from{transform:translateX(-50%) translateY(-30px);opacity:0}to{transform:translateX(-50%) translateY(0);opacity:1}}
+.crit{color:var(--gold)!important;text-shadow:0 0 14px var(--gold)!important}
+@keyframes shake{0%,100%{transform:translate(0,0)}10%,30%,50%,70%,90%{transform:translate(-3px,0)}20%,40%,60%,80%{transform:translate(3px,0)}}
+.shake{animation:shake .4s}
+.flash{position:fixed;inset:0;background:var(--accent);z-index:300;pointer-events:none;animation:flash-fx .25s}
+@keyframes flash-fx{0%{opacity:.6}100%{opacity:0}}
+</style>
+</head>
+<body>
+<div class="particles" id="particles"></div>
+<div id="root"></div>
+<script>
+(function(){
+  const p=document.getElementById('particles');
+  for(let i=0;i<22;i++){const e=document.createElement('div');e.className='particle';e.style.left=Math.random()*100+'%';e.style.animationDelay=(Math.random()*12)+'s';e.style.animationDuration=(8+Math.random()*8)+'s';p.appendChild(e);}
+})();
+</script>
+<script type="text/babel" data-presets="react">
+/* === THE SYSTEM — react app === */
+const {useState,useEffect,useRef,useMemo,useCallback,createContext,useContext}=React;
+
+/* ===================== CONSTANTS ===================== */
+const ATTRS=['STR','FOC','VIT','WIS','CHA','ORD'];
+const ATTR_NAMES={STR:'Strength',FOC:'Focus',VIT:'Vitality',WIS:'Wisdom',CHA:'Charisma',ORD:'Order'};
+const RANKS=['E','D','C','B','A','S','SS','SSS'];
+const PLAYER_RANKS=['E','D','C','B','A','S','★']; // monarch
+const DIFF_XP={E:15,D:35,C:75,B:150,A:300,S:600};
+const DIFF_LIST=['E','D','C','B','A','S'];
+const GATE_REQ={E:1,D:5,C:15,B:25,A:40,S:60,SS:80,SSS:100};
+const GATE_CD={E:30,D:60,C:120,B:240,A:480,S:720,SS:1440,SSS:2880}; // minutes
+const GATE_CHALS={E:2,D:2,C:3,B:3,A:4,S:4,SS:5,SSS:5};
+const GATE_XP={E:80,D:200,C:500,B:1100,A:2400,S:5000,SS:10000,SSS:22000};
+const GATE_GOLD={E:50,D:120,C:280,B:600,A:1300,S:2800,SS:6000,SSS:13000};
+
+const CLASSES=[
+  {id:'warrior',name:'Warrior',attr:'STR',req:{level:1},desc:'Master of physical might.'},
+  {id:'mage',name:'Mage',attr:'WIS',req:{level:1},desc:'Wielder of arcane wisdom.'},
+  {id:'assassin',name:'Assassin',attr:'FOC',req:{level:1},desc:'Shadow-step precision.'},
+  {id:'healer',name:'Healer',attr:'VIT',req:{level:1},desc:'Restorer of vital flow.'},
+  {id:'tactician',name:'Tactician',attr:'ORD',req:{level:20},desc:'Strategist of systems.'},
+  {id:'diplomat',name:'Diplomat',attr:'CHA',req:{level:20},desc:'Voice that moves nations.'},
+  {id:'shadowlord',name:'Shadow Lord',attr:'STR',req:{level:50,shadows:10},desc:'Commander of the dead.'},
+  {id:'monarch',name:'Shadow Monarch',attr:'STR',req:{level:100,shadows:25},desc:'Sovereign of the abyss.'}
+];
+
+const TITLES=[
+  {id:'awakened',name:'The Awakened',req:p=>p.level>=1},
+  {id:'iron',name:'Iron Will',req:p=>(p.streak||0)>=7},
+  {id:'unyielding',name:'Unyielding',req:p=>(p.streak||0)>=30},
+  {id:'eternal',name:'Eternal Flame',req:p=>(p.streak||0)>=100},
+  {id:'novice',name:'Novice Hunter',req:p=>p.level>=5},
+  {id:'rising',name:'Rising Hunter',req:p=>p.level>=15},
+  {id:'elite',name:'Elite Hunter',req:p=>p.level>=30},
+  {id:'apex',name:'Apex Hunter',req:p=>p.level>=50},
+  {id:'sovereign',name:'Sovereign',req:p=>p.level>=100},
+  {id:'gatebreaker',name:'Gate Breaker',req:p=>(p.dungeonsCleared||0)>=5},
+  {id:'gatecrusher',name:'Gate Crusher',req:p=>(p.dungeonsCleared||0)>=25},
+  {id:'gatekiller',name:'Gate Annihilator',req:p=>(p.dungeonsCleared||0)>=100},
+  {id:'shadowkeeper',name:'Shadow Keeper',req:p=>(p.shadows||[]).length>=5},
+  {id:'shadowmaster',name:'Shadow Master',req:p=>(p.shadows||[]).length>=20},
+  {id:'questmaster',name:'Quest Master',req:p=>(p.totalQuestsDone||0)>=100},
+  {id:'questsovereign',name:'Quest Sovereign',req:p=>(p.totalQuestsDone||0)>=500},
+  {id:'focused',name:'The Focused',req:p=>(p.totalFocusMin||0)>=600},
+  {id:'meditative',name:'Meditative',req:p=>(p.totalFocusMin||0)>=3000},
+  {id:'archmage',name:'Archmage',req:p=>(p.attrs?.WIS||0)>=50},
+  {id:'titan',name:'Titan',req:p=>(p.attrs?.STR||0)>=50}
+];
+
+const SKILLS={
+  STR:[
+    {id:'iron_body',name:'Iron Body',tier:1,sym:'⚔',cost:1,desc:'+5% physical XP'},
+    {id:'titan_force',name:'Titan Force',tier:2,sym:'⚒',cost:2,desc:'+10% STR XP, +5% crit',req:['iron_body'],lvl:10},
+    {id:'godfist',name:'God Fist',tier:3,sym:'☄',cost:3,desc:'+25% STR XP',req:['titan_force'],lvl:25}
+  ],
+  FOC:[
+    {id:'sharp_mind',name:'Sharp Mind',tier:1,sym:'◈',cost:1,desc:'+5% FOC XP'},
+    {id:'deep_dive',name:'Deep Dive',tier:2,sym:'⌖',cost:2,desc:'Focus 45m+ gives 1.5× XP',req:['sharp_mind'],lvl:10},
+    {id:'flow_state',name:'Flow State',tier:3,sym:'◉',cost:3,desc:'+15% all XP during focus',req:['deep_dive'],lvl:25}
+  ],
+  VIT:[
+    {id:'recovery',name:'Recovery',tier:1,sym:'✚',cost:1,desc:'Streak resists 1 miss/week'},
+    {id:'vigor',name:'Vigor',tier:2,sym:'❤',cost:2,desc:'+10% VIT XP',req:['recovery'],lvl:10},
+    {id:'immortal',name:'Immortal Vein',tier:3,sym:'∞',cost:3,desc:'+20% VIT XP, +10% relic drop',req:['vigor'],lvl:25}
+  ],
+  WIS:[
+    {id:'scholar',name:'Scholar',tier:1,sym:'❋',cost:1,desc:'+5% WIS XP'},
+    {id:'archmage',name:'Archmage',tier:2,sym:'✦',cost:2,desc:'+50% relic drop chance',req:['scholar'],lvl:10},
+    {id:'oracle',name:'Oracle',tier:3,sym:'☉',cost:3,desc:'+25% WIS XP, +5% crit',req:['archmage'],lvl:25}
+  ],
+  CHA:[
+    {id:'speaker',name:'Speaker',tier:1,sym:'♪',cost:1,desc:'+5% CHA XP'},
+    {id:'emperor',name:'Emperor',tier:2,sym:'♛',cost:2,desc:'Architect 1500 token responses',req:['speaker'],lvl:10},
+    {id:'aura',name:'Sovereign Aura',tier:3,sym:'☥',cost:3,desc:'+20% all XP',req:['emperor'],lvl:30}
+  ],
+  ORD:[
+    {id:'planner',name:'Planner',tier:1,sym:'▦',cost:1,desc:'+5% ORD XP'},
+    {id:'architect',name:'Builder',tier:2,sym:'▣',cost:2,desc:'Combo window 90s instead of 60s',req:['planner'],lvl:10},
+    {id:'masterbuilder',name:'Master Builder',tier:3,sym:'⬢',cost:3,desc:'-20% dungeon cooldown',req:['architect'],lvl:25}
+  ]
+};
+
+const STARTER_QUESTS=[
+  {id:'starter_wake',name:'Wake before 7 AM',sym:'☀',attr:'ORD',diff:'D',type:'daily',sys:1},
+  {id:'starter_water',name:'Drink 2L of water',sym:'≈',attr:'VIT',diff:'E',type:'daily',sys:1},
+  {id:'starter_train',name:'Train 30 minutes',sym:'⚔',attr:'STR',diff:'C',type:'daily',sys:1},
+  {id:'starter_read',name:'Read 20 pages',sym:'❋',attr:'WIS',diff:'D',type:'daily',sys:1},
+  {id:'starter_deep',name:'Deep work session',sym:'◈',attr:'FOC',diff:'C',type:'daily',sys:1},
+  {id:'starter_plan',name:'Plan tomorrow',sym:'▦',attr:'ORD',diff:'D',type:'daily',sys:1}
+];
+
+const THEMES=[
+  {id:'shadow',name:'Shadow Monarch',swatch:'linear-gradient(135deg,#22d3ee,#a855f7)',req:p=>true},
+  {id:'azure',name:'Azure Knight',swatch:'linear-gradient(135deg,#3b82f6,#1e40af)',req:p=>p.level>=10},
+  {id:'crimson',name:'Crimson Edge',swatch:'linear-gradient(135deg,#ef4444,#7f1d1d)',req:p=>p.level>=20},
+  {id:'matrix',name:'Matrix',swatch:'linear-gradient(135deg,#22c55e,#14532d)',req:p=>(p.totalQuestsDone||0)>=50},
+  {id:'frost',name:'Frost Lord',swatch:'linear-gradient(135deg,#7dd3fc,#0c4a6e)',req:p=>p.level>=35},
+  {id:'void',name:'Void Walker',swatch:'linear-gradient(135deg,#c084fc,#581c87)',req:p=>(p.shadows||[]).length>=10},
+  {id:'blood',name:'Blood Moon',swatch:'linear-gradient(135deg,#dc2626,#450a0a)',req:p=>(p.dungeonsCleared||0)>=15},
+  {id:'ethereal',name:'Ethereal',swatch:'linear-gradient(135deg,#f0abfc,#86198f)',req:p=>p.level>=70}
+];
+
+const BOSS_IMG_POOL=[
+  'https://images.unsplash.com/photo-1518709268805-4e9042af2176?w=800&q=80',
+  'https://images.unsplash.com/photo-1419242902214-272b3f66ee7a?w=800&q=80',
+  'https://images.unsplash.com/photo-1551582045-6ec9c11d8697?w=800&q=80',
+  'https://images.unsplash.com/photo-1547036967-23d11aacaee0?w=800&q=80',
+  'https://images.unsplash.com/photo-1518709268805-4e9042af2176?w=800&q=80',
+  'https://images.unsplash.com/photo-1502694574638-4dbc1f4b08e1?w=800&q=80',
+  'https://images.unsplash.com/photo-1444703686981-a3abbc4d4fe3?w=800&q=80',
+  'https://images.unsplash.com/photo-1547395559-bf2eedb4c75f?w=800&q=80',
+  'https://images.unsplash.com/photo-1465311354338-1edeaef38ce5?w=800&q=80',
+  'https://images.unsplash.com/photo-1505506874110-6a7a69ce8aa1?w=800&q=80'
+];
+
+const BOSS_TYPES=['shadow','demon','dragon','undead','golem','titan','void','ancient','wyvern'];
+const BOSS_NAME_FRAGS={
+  a:['Vor','Mal','Kath','Zar','Ig','Mor','Az','Vex','Drak','Nyx','Sythe','Khor','Tarn','Velith'],
+  b:['agon','rakos','riel','ovath','nathar','elor','axis','ondred','arax','orath','umal','ezir']
+};
+const ENVIRONMENTS=['Frozen Tomb','Burning Cathedral','Crystal Caves','Bone Citadel','Shadow Spire','Void Sanctum','Ashen Wastes','Ruined Capital','Mirror Labyrinth','Sunken Vault'];
+const BOSS_TITLES=['the Wretched','the Devourer','of the Hollow Crown','Lord of Ash','the Eternal','the Unmade','Reaper of Souls','of the Black Sun','the Forsaken','Bane of Heaven'];
+
+/* ===================== HELPERS ===================== */
+const uid=()=>Math.random().toString(36).slice(2,11);
+const today=()=>new Date().toISOString().slice(0,10);
+const now=()=>Date.now();
+const fmt=n=>n>=1000?(n>=1e6?(n/1e6).toFixed(2)+'M':(n/1000).toFixed(1)+'k'):''+Math.floor(n);
+const xpForLevel=lv=>Math.floor(100*Math.pow(lv,1.45));
+const pickRand=arr=>arr[Math.floor(Math.random()*arr.length)];
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const minToHuman=m=>{if(m<60)return m+'m';const h=Math.floor(m/60),mm=m%60;return mm?h+'h '+mm+'m':h+'h'};
+function playerRank(level){
+  if(level>=100)return '★';
+  if(level>=70)return 'S';
+  if(level>=50)return 'A';
+  if(level>=30)return 'B';
+  if(level>=15)return 'C';
+  if(level>=7)return 'D';
+  return 'E';
+}
+function genBossName(){return pickRand(BOSS_NAME_FRAGS.a)+pickRand(BOSS_NAME_FRAGS.b);}
+function genDungeon(rank,seed){
+  const env=pickRand(ENVIRONMENTS);
+  const type=pickRand(BOSS_TYPES);
+  const name=genBossName();
+  const title=pickRand(BOSS_TITLES);
+  const img=pickRand(BOSS_IMG_POOL);
+  const lore=`Within ${env}, ${name} ${title} stirs. Bound for centuries, the ${type} now hungers for a worthy soul. The gate trembles.`;
+  return {id:uid(),rank,env,type,name,title,img,lore,createdAt:now(),chals:GATE_CHALS[rank]};
+}
+
+/* ===================== AVATARS (SVG) ===================== */
+const Avatar=({id,size=70})=>{
+  const A={
+    monarch:<svg viewBox="0 0 100 100" width={size} height={size}><defs><radialGradient id="g1"><stop offset="0" stopColor="#22d3ee"/><stop offset="1" stopColor="#06184a"/></radialGradient></defs><rect width="100" height="100" fill="url(#g1)"/><path d="M30 35 L50 22 L70 35 L65 50 L50 56 L35 50 Z" fill="#fff" opacity=".9"/><circle cx="50" cy="42" r="6" fill="#22d3ee"/><path d="M25 70 Q50 60 75 70 L72 95 L28 95 Z" fill="#0b0420" stroke="#22d3ee" strokeWidth="1.5"/><path d="M40 80 L50 88 L60 80" stroke="#22d3ee" strokeWidth="2" fill="none"/></svg>,
+    warrior:<svg viewBox="0 0 100 100" width={size} height={size}><rect width="100" height="100" fill="#311510"/><circle cx="50" cy="40" r="18" fill="#d97757"/><path d="M30 95 L30 70 Q50 60 70 70 L70 95 Z" fill="#7c2d12"/><rect x="48" y="20" width="4" height="14" fill="#e7ecff"/><path d="M44 28 L56 28 L56 32 L44 32 Z" fill="#fbbf24"/></svg>,
+    mage:<svg viewBox="0 0 100 100" width={size} height={size}><rect width="100" height="100" fill="#1e1b4b"/><path d="M40 20 L50 8 L60 20 L55 30 L45 30 Z" fill="#a855f7"/><circle cx="50" cy="48" r="14" fill="#fde68a"/><path d="M28 95 L30 60 Q50 50 70 60 L72 95 Z" fill="#5b21b6"/><circle cx="50" cy="48" r="3" fill="#22d3ee" opacity=".9"/></svg>,
+    assassin:<svg viewBox="0 0 100 100" width={size} height={size}><rect width="100" height="100" fill="#020617"/><circle cx="50" cy="42" r="16" fill="#1e293b"/><rect x="36" y="38" width="28" height="6" fill="#000"/><circle cx="44" cy="41" r="2" fill="#ef4444"/><circle cx="56" cy="41" r="2" fill="#ef4444"/><path d="M30 95 L30 65 Q50 55 70 65 L70 95 Z" fill="#0f172a" stroke="#475569" strokeWidth="1"/></svg>,
+    healer:<svg viewBox="0 0 100 100" width={size} height={size}><rect width="100" height="100" fill="#064e3b"/><circle cx="50" cy="40" r="16" fill="#fce7f3"/><path d="M30 95 L30 65 Q50 55 70 65 L70 95 Z" fill="#fff"/><path d="M44 70 L56 70 L56 76 L62 76 L62 82 L56 82 L56 88 L44 88 L44 82 L38 82 L38 76 L44 76 Z" fill="#ef4444"/></svg>,
+    wolf:<svg viewBox="0 0 100 100" width={size} height={size}><rect width="100" height="100" fill="#1f2937"/><path d="M30 30 L40 50 L30 60 L25 45 Z M70 30 L60 50 L70 60 L75 45 Z" fill="#374151"/><circle cx="50" cy="55" r="20" fill="#475569"/><circle cx="42" cy="52" r="3" fill="#fbbf24"/><circle cx="58" cy="52" r="3" fill="#fbbf24"/><path d="M50 60 L46 66 L54 66 Z" fill="#000"/></svg>,
+    angel:<svg viewBox="0 0 100 100" width={size} height={size}><rect width="100" height="100" fill="#fef3c7"/><path d="M20 60 Q10 40 25 35 Q30 50 30 60" fill="#fff"/><path d="M80 60 Q90 40 75 35 Q70 50 70 60" fill="#fff"/><circle cx="50" cy="42" r="14" fill="#fef9c3"/><circle cx="50" cy="20" r="10" stroke="#fbbf24" strokeWidth="2" fill="none"/><path d="M32 95 L32 65 Q50 56 68 65 L68 95 Z" fill="#fbbf24" opacity=".7"/></svg>,
+    shadow:<svg viewBox="0 0 100 100" width={size} height={size}><rect width="100" height="100" fill="#000"/><path d="M50 15 Q35 25 35 45 Q35 70 50 78 Q65 70 65 45 Q65 25 50 15" fill="#1e1b4b"/><circle cx="44" cy="42" r="3" fill="#22d3ee"/><circle cx="56" cy="42" r="3" fill="#22d3ee"/><path d="M30 95 Q50 80 70 95 Z" fill="#0f172a"/></svg>,
+    phoenix:<svg viewBox="0 0 100 100" width={size} height={size}><rect width="100" height="100" fill="#7c2d12"/><path d="M50 20 Q30 30 25 50 Q30 70 50 75 Q70 70 75 50 Q70 30 50 20" fill="#f97316"/><path d="M45 35 Q40 50 50 60 Q60 50 55 35 Z" fill="#fde047"/><circle cx="46" cy="42" r="2" fill="#000"/><circle cx="54" cy="42" r="2" fill="#000"/></svg>,
+    void:<svg viewBox="0 0 100 100" width={size} height={size}><defs><radialGradient id="gv"><stop offset="0" stopColor="#1e1b4b"/><stop offset="1" stopColor="#000"/></radialGradient></defs><rect width="100" height="100" fill="url(#gv)"/><circle cx="50" cy="50" r="30" fill="#000" stroke="#a855f7" strokeWidth="2"/><circle cx="50" cy="50" r="18" fill="#1e1b4b"/><circle cx="50" cy="50" r="4" fill="#a855f7"/></svg>,
+    demon:<svg viewBox="0 0 100 100" width={size} height={size}><rect width="100" height="100" fill="#450a0a"/><path d="M30 30 L36 18 L42 30 Z M70 30 L64 18 L58 30 Z" fill="#7f1d1d"/><circle cx="50" cy="48" r="18" fill="#991b1b"/><circle cx="44" cy="46" r="3" fill="#fbbf24"/><circle cx="56" cy="46" r="3" fill="#fbbf24"/><path d="M44 56 L50 60 L56 56" stroke="#000" strokeWidth="2" fill="none"/></svg>,
+    dragon:<svg viewBox="0 0 100 100" width={size} height={size}><rect width="100" height="100" fill="#064e3b"/><path d="M30 50 L50 30 L70 50 L65 60 L50 70 L35 60 Z" fill="#10b981"/><circle cx="42" cy="48" r="3" fill="#fbbf24"/><circle cx="58" cy="48" r="3" fill="#fbbf24"/><path d="M50 55 L48 62 L52 62 Z" fill="#000"/><path d="M30 50 L18 40 M30 50 L18 60 M70 50 L82 40 M70 50 L82 60" stroke="#10b981" strokeWidth="3"/></svg>
+  };
+  return A[id]||A.monarch;
+};
+const AVATAR_IDS=['monarch','warrior','mage','assassin','healer','wolf','angel','shadow','phoenix','void','demon','dragon'];
+
+/* ===================== STATE ===================== */
+const initialState=()=>({
+  setup:false,
+  profile:{handle:'',name:'',avatar:'monarch',photo:null,classId:'warrior',activeTitle:'awakened',theme:'shadow'},
+  level:1,xp:0,gold:0,skillPoints:0,streak:0,lastStreakDate:null,
+  attrs:{STR:0,FOC:0,VIT:0,WIS:0,CHA:0,ORD:0},
+  ownedSkills:[],ownedTitles:['awakened'],unlockedThemes:['shadow'],
+  quests:[...STARTER_QUESTS],
+  history:{},
+  dungeons:{cooldowns:{},lastClear:{},current:null,cleared:0},
+  shadows:[],relics:[],
+  totalQuestsDone:0,totalFocusMin:0,dungeonsCleared:0,totalXpEarned:0,
+  combo:{lastTs:0,count:0,multUntil:0},
+  buffs:[],permaXpMult:1,
+  apiKey:'',chatHistory:[],
+  chronicle:[],
+  finance:{entries:[],month:new Date().toISOString().slice(0,7)},
+  createdAt:now()
+});
+
+const SAVE_KEY='the_system_save_v1';
+function loadState(){
+  try{
+    const raw=localStorage.getItem(SAVE_KEY);
+    if(!raw)return initialState();
+    const parsed=JSON.parse(raw);
+    return {...initialState(),...parsed};
+  }catch(e){return initialState();}
+}
+function saveState(s){
+  try{localStorage.setItem(SAVE_KEY,JSON.stringify(s));}catch(e){}
+}
+
+const Ctx=createContext(null);
+
+/* ===================== APP ===================== */
+function App(){
+  const [s,setS]=useState(loadState);
+  const [route,setRoute]=useState('quests');
+  const [saveTag,setSaveTag]=useState('saved');
+  const [floats,setFloats]=useState([]);
+  const [combo,setCombo]=useState(null);
+  const [loot,setLoot]=useState(null);
+  const [lvlup,setLvlup]=useState(null);
+  const [flash,setFlash]=useState(false);
+  const [modal,setModal]=useState(null);
+  const saveTimer=useRef();
+
+  useEffect(()=>{setSaveTag('saving');clearTimeout(saveTimer.current);saveTimer.current=setTimeout(()=>{saveState(s);setSaveTag('saved');},800);},[s]);
+
+  useEffect(()=>{document.documentElement.dataset.theme=s.profile.theme;},[s.profile.theme]);
+
+  useEffect(()=>{
+    const earned=TITLES.filter(t=>{try{return t.req(s);}catch(e){return false;}}).map(t=>t.id);
+    const novel=earned.filter(id=>!s.ownedTitles.includes(id));
+    if(novel.length){setS(p=>({...p,ownedTitles:[...new Set([...p.ownedTitles,...novel])]}));}
+  },[s.level,s.streak,s.totalQuestsDone,s.dungeonsCleared,s.shadows.length,s.attrs,s.totalFocusMin]);
+
+  useEffect(()=>{
+    const unlocked=THEMES.filter(t=>{try{return t.req(s);}catch(e){return false;}}).map(t=>t.id);
+    const novel=unlocked.filter(id=>!s.unlockedThemes.includes(id));
+    if(novel.length){setS(p=>({...p,unlockedThemes:[...new Set([...p.unlockedThemes,...novel])]}));}
+  },[s.level,s.totalQuestsDone,s.dungeonsCleared,s.shadows.length]);
+
+  useEffect(()=>{
+    const t=today();
+    if(s.lastStreakDate===t)return;
+    const todayHist=s.history[t];
+    if(todayHist?.rewarded?.length>0){
+      const yd=new Date(); yd.setDate(yd.getDate()-1);
+      const ydk=yd.toISOString().slice(0,10);
+      const newStreak=s.lastStreakDate===ydk?(s.streak||0)+1:1;
+      setS(p=>({...p,streak:newStreak,lastStreakDate:t}));
+    }
+  },[s.history]);
+
+  const xpNeeded=xpForLevel(s.level);
+  const pct=Math.min(100,(s.xp/xpNeeded)*100);
+
+  const showFloat=(text,x,y,crit)=>{const id=uid();setFloats(f=>[...f,{id,text,x,y,crit}]);setTimeout(()=>setFloats(f=>f.filter(z=>z.id!==id)),1200);};
+  const showCombo=t=>{setCombo(t);setTimeout(()=>setCombo(null),1400);};
+  const showLoot=r=>{setLoot(r);setTimeout(()=>setLoot(null),3500);};
+  const showFlash=()=>{setFlash(true);setTimeout(()=>setFlash(false),260);};
+
+  const calcXpGain=(baseXp,attr)=>{
+    let mult=1*(s.permaXpMult||1);
+    const has=id=>s.ownedSkills.includes(id);
+    if(attr==='STR'&&has('iron_body'))mult*=1.05;
+    if(attr==='STR'&&has('titan_force'))mult*=1.10;
+    if(attr==='STR'&&has('godfist'))mult*=1.25;
+    if(attr==='FOC'&&has('sharp_mind'))mult*=1.05;
+    if(attr==='VIT'&&has('vigor'))mult*=1.10;
+    if(attr==='VIT'&&has('immortal'))mult*=1.20;
+    if(attr==='WIS'&&has('scholar'))mult*=1.05;
+    if(attr==='WIS'&&has('oracle'))mult*=1.25;
+    if(attr==='CHA'&&has('speaker'))mult*=1.05;
+    if(attr==='ORD'&&has('planner'))mult*=1.05;
+    if(has('aura'))mult*=1.20;
+    s.buffs.forEach(b=>{if(b.expiresAt>now()&&(!b.attr||b.attr===attr))mult*=(b.mult||1);});
+    if(s.combo.multUntil>now()){
+      if(s.combo.count>=4)mult*=2;
+      else if(s.combo.count>=3)mult*=1.5;
+      else if(s.combo.count>=2)mult*=1.2;
+    }
+    let xp=baseXp*mult;
+    let critChance=0.08;
+    if(has('titan_force'))critChance+=0.05;
+    if(has('oracle'))critChance+=0.05;
+    const isCrit=Math.random()<critChance;
+    if(isCrit)xp*=(has('godfist')||has('oracle')?3:2);
+    return {xp:Math.round(xp),isCrit};
+  };
+
+  const addXp=(amount,attr)=>{
+    setS(p=>{
+      let xp=p.xp+amount;
+      let level=p.level;
+      let sp=p.skillPoints;
+      let leveled=0;
+      while(xp>=xpForLevel(level)){xp-=xpForLevel(level);level++;sp++;leveled++;}
+      const newAttrs={...p.attrs};
+      if(attr&&attr in newAttrs)newAttrs[attr]=(newAttrs[attr]||0)+Math.max(1,Math.floor(amount/15));
+      if(leveled>0){setLvlup({from:p.level,to:level});setTimeout(()=>setLvlup(null),3200);showFlash();}
+      return {...p,xp,level,skillPoints:sp,attrs:newAttrs,totalXpEarned:(p.totalXpEarned||0)+amount};
+    });
+  };
+
+  const rollRelic=(attr)=>{
+    let chance=0.28;
+    if(s.ownedSkills.includes('archmage'))chance*=1.5;
+    if(s.ownedSkills.includes('immortal'))chance*=1.1;
+    if(Math.random()>chance)return null;
+    const roll=Math.random();
+    let tier='common';
+    if(roll<0.004)tier='mythic';
+    else if(roll<0.02)tier='legendary';
+    else if(roll<0.08)tier='epic';
+    else if(roll<0.25)tier='rare';
+    const tierPool={
+      common:[{name:"Hunter's Tonic",effect:{type:'buff_timed',mult:1.1,hours:1,attr:null}},{name:'Iron Ration',effect:{type:'instant_xp',amount:20}}],
+      rare:[{name:'Mystic Elixir',effect:{type:'buff_timed',mult:1.2,hours:2,attr:null}},{name:"Sage's Scroll",effect:{type:'attr',attr:'WIS',amount:5}}],
+      epic:[{name:"Demon's Heart",effect:{type:'buff_timed',mult:1.5,hours:4,attr:null}},{name:'Titan Core',effect:{type:'attr',attr:'STR',amount:10}}],
+      legendary:[{name:'Crown Fragment',effect:{type:'perma_mult',amount:0.02}},{name:'Eternal Flame',effect:{type:'attr',attr:attr||'STR',amount:25}}],
+      mythic:[{name:"Monarch's Shadow",effect:{type:'perma_mult',amount:0.05}},{name:'Ascension Core',effect:{type:'instant_xp',amount:5000}}]
+    };
+    const r=pickRand(tierPool[tier]);
+    const relic={id:uid(),name:r.name,tier,effect:r.effect};
+    setS(p=>({...p,relics:[...p.relics,relic]}));
+    showLoot(relic);
+    return relic;
+  };
+
+  const useRelic=(relicId)=>{
+    const r=s.relics.find(x=>x.id===relicId);if(!r)return;
+    const e=r.effect;
+    setS(p=>{
+      let np={...p,relics:p.relics.filter(x=>x.id!==relicId)};
+      if(e.type==='buff_timed'){np.buffs=[...np.buffs,{id:uid(),mult:e.mult,attr:e.attr,expiresAt:now()+e.hours*3600000}];}
+      else if(e.type==='instant_xp'){setTimeout(()=>addXp(e.amount,null),50);}
+      else if(e.type==='attr'){np.attrs={...np.attrs,[e.attr]:(np.attrs[e.attr]||0)+e.amount};}
+      else if(e.type==='perma_mult'){np.permaXpMult=(np.permaXpMult||1)+e.amount;}
+      return np;
+    });
+  };
+
+  const completeQuest=(quest,evt)=>{
+    const t=today();
+    const hist=s.history[t]||{rewarded:[]};
+    if(hist.rewarded.includes(quest.id))return;
+    const base=DIFF_XP[quest.diff]||15;
+    const {xp,isCrit}=calcXpGain(base,quest.attr);
+    const gold=Math.round(base/3);
+    const dt=now()-s.combo.lastTs;
+    const window=s.ownedSkills.includes('architect')?90000:60000;
+    let newCombo;
+    if(dt<window){
+      newCombo={lastTs:now(),count:s.combo.count+1,multUntil:now()+window};
+      if(newCombo.count===2)showCombo('COMBO ×1.2');
+      else if(newCombo.count===3)showCombo('COMBO ×1.5');
+      else if(newCombo.count>=4)showCombo('COMBO ×2');
+    } else newCombo={lastTs:now(),count:1,multUntil:now()+window};
+    setS(p=>{
+      const histT={...(p.history[t]||{rewarded:[]})};
+      histT.rewarded=[...histT.rewarded,quest.id];
+      return {...p,gold:p.gold+gold,history:{...p.history,[t]:histT},totalQuestsDone:(p.totalQuestsDone||0)+1,combo:newCombo};
+    });
+    addXp(xp,quest.attr);
+    const rect=evt?.currentTarget?.getBoundingClientRect();
+    if(rect)showFloat(`+${xp} XP`,rect.left+rect.width/2,rect.top,isCrit);
+    setTimeout(()=>rollRelic(quest.attr),300);
+  };
+
+  const addQuest=(q)=>{setS(p=>({...p,quests:[...p.quests,{...q,id:uid(),createdAt:now()}]}));};
+  const removeQuest=(id)=>{setS(p=>({...p,quests:p.quests.filter(q=>q.id!==id)}));};
+  const editQuest=(id,patch)=>{setS(p=>({...p,quests:p.quests.map(q=>q.id===id?{...q,...patch}:q)}));};
+
+  const learnSkill=(branch,skillId)=>{
+    const skill=SKILLS[branch].find(x=>x.id===skillId);if(!skill)return;
+    if(s.ownedSkills.includes(skillId))return;
+    if(s.skillPoints<skill.cost)return;
+    if(skill.lvl&&s.level<skill.lvl)return;
+    if(skill.req&&!skill.req.every(r=>s.ownedSkills.includes(r)))return;
+    setS(p=>({...p,ownedSkills:[...p.ownedSkills,skillId],skillPoints:p.skillPoints-skill.cost}));
+  };
+
+  const equipTitle=(id)=>{if(s.ownedTitles.includes(id))setS(p=>({...p,profile:{...p.profile,activeTitle:id}}));};
+  const setTheme=(id)=>{if(s.unlockedThemes.includes(id))setS(p=>({...p,profile:{...p.profile,theme:id}}));};
+
+  const completeFocus=(minutes)=>{
+    const base=minutes*4;
+    const mult=(minutes>=45&&s.ownedSkills.includes('deep_dive'))?1.5:1;
+    const {xp}=calcXpGain(Math.round(base*mult),'FOC');
+    addXp(xp,'FOC');
+    setS(p=>({...p,totalFocusMin:(p.totalFocusMin||0)+minutes,attrs:{...p.attrs,FOC:(p.attrs.FOC||0)+Math.max(1,Math.floor(minutes/5))}}));
+  };
+
+  const completeDungeon=(dungeon)=>{
+    const xp=GATE_XP[dungeon.rank]||100;
+    const gold=GATE_GOLD[dungeon.rank]||50;
+    const {xp:finalXp}=calcXpGain(xp,'STR');
+    addXp(finalXp,null);
+    const shadow={id:uid(),name:dungeon.name+' '+dungeon.title,rank:dungeon.rank,env:dungeon.env,type:dungeon.type,img:dungeon.img,extractedAt:now()};
+    let cdMult=s.ownedSkills.includes('masterbuilder')?0.8:1;
+    setS(p=>({...p,gold:p.gold+gold,shadows:[...p.shadows,shadow],dungeons:{...p.dungeons,cooldowns:{...p.dungeons.cooldowns,[dungeon.rank]:now()+GATE_CD[dungeon.rank]*60000*cdMult},cleared:(p.dungeons.cleared||0)+1,current:null},dungeonsCleared:(p.dungeonsCleared||0)+1}));
+    setTimeout(()=>rollRelic(null),300);
+    setTimeout(()=>{const idx=RANKS.indexOf(dungeon.rank);if(idx>=2)rollRelic(null);},600);
+  };
+
+  const setApiKey=k=>setS(p=>({...p,apiKey:k}));
+  const pushChat=m=>setS(p=>({...p,chatHistory:[...p.chatHistory,m]}));
+  const resetChat=()=>setS(p=>({...p,chatHistory:[]}));
+  const addChronicle=text=>setS(p=>({...p,chronicle:[{id:uid(),text,ts:now()},...p.chronicle]}));
+  const removeChronicle=id=>setS(p=>({...p,chronicle:p.chronicle.filter(c=>c.id!==id)}));
+  const addFinanceEntry=e=>setS(p=>({...p,finance:{...p.finance,entries:[{...e,id:uid(),ts:now()},...p.finance.entries]}}));
+  const removeFinanceEntry=id=>setS(p=>({...p,finance:{...p.finance,entries:p.finance.entries.filter(x=>x.id!==id)}}));
+
+  const exportSave=()=>{const blob=new Blob([JSON.stringify(s,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=`system_${s.profile.handle||'bearer'}_${today()}.json`;a.click();URL.revokeObjectURL(url);};
+  const importSave=(file)=>{const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);setS({...initialState(),...d});}catch(e){alert('Invalid save file');}};r.readAsText(file);};
+  const shareCode=()=>{const exp={profile:s.profile,level:s.level,ownedTitles:s.ownedTitles,attrs:s.attrs,skills:s.ownedSkills.length,shadows:s.shadows.length};return btoa(JSON.stringify(exp));};
+  const importShare=(code)=>{try{return JSON.parse(atob(code));}catch(e){return null;}};
+  const wipeSave=()=>{if(confirm('Wipe all progress permanently?')){localStorage.removeItem(SAVE_KEY);location.reload();}};
+
+  const finishSetup=(p)=>setS(prev=>({...prev,setup:true,profile:{...prev.profile,...p}}));
+
+  const ctx={s,setS,route,setRoute,addXp,completeQuest,addQuest,removeQuest,editQuest,learnSkill,equipTitle,setTheme,completeFocus,completeDungeon,setApiKey,pushChat,resetChat,addChronicle,removeChronicle,addFinanceEntry,removeFinanceEntry,rollRelic,useRelic,exportSave,importSave,shareCode,importShare,wipeSave,showFloat,setModal,modal};
+
+  if(!s.setup)return <Onboarding onDone={finishSetup}/>;
+
+  return <Ctx.Provider value={ctx}>
+    <div className="app">
+      <TopBar saveTag={saveTag}/>
+      <Hero/>
+      <Tabs/>
+      {route==='quests' && <QuestsPage/>}
+      {route==='dungeons' && <DungeonsPage/>}
+      {route==='architect' && <ArchitectPage/>}
+      {route==='codex' && <CodexPage/>}
+      {route==='links' && <LinksPage/>}
+      <Navbar/>
+    </div>
+    {floats.map(f=><div key={f.id} className={`xp-float ${f.crit?'crit':''}`} style={{left:f.x+'px',top:f.y+'px'}}>{f.crit?'CRIT! ':''}{f.text}</div>)}
+    {combo && <div className="combo-flash">{combo}</div>}
+    {loot && <LootPopup relic={loot}/>}
+    {lvlup && <LevelUpOverlay from={lvlup.from} to={lvlup.to}/>}
+    {flash && <div className="flash"/>}
+    {modal && <ModalHost type={modal} ctx={ctx} close={()=>setModal(null)}/>}
+  </Ctx.Provider>;
+}
+
+/* ===================== ONBOARDING ===================== */
+function Onboarding({onDone}){
+  const [step,setStep]=useState(0);
+  const [name,setName]=useState('');
+  const [handle,setHandle]=useState('');
+  const [avatar,setAvatar]=useState('monarch');
+  const [photo,setPhoto]=useState(null);
+  const [classId,setClassId]=useState('warrior');
+  const photoRef=useRef();
+  const handlePhoto=e=>{const f=e.target.files?.[0]; if(!f)return; const r=new FileReader(); r.onload=()=>setPhoto(r.result); r.readAsDataURL(f);};
+  const canStep=step===0?(name.trim().length>0&&handle.trim().length>0):true;
+  return <div style={{minHeight:'100vh',display:'flex',alignItems:'center',justifyContent:'center',padding:'20px'}}>
+    <div className="card" style={{maxWidth:'520px',width:'100%'}}>
+      <div className="eyebrow">SYSTEM INITIATING</div>
+      <h1 className="h1-display"><em>BEARER</em> AWAKENING</h1>
+      <p className="hint" style={{marginBottom:'18px'}}>An invisible system has chosen you. Forge your identity, choose your path. From this moment on, every act has weight.</p>
+      {step===0 && <div>
+        <div style={{marginBottom:'10px'}}><label>Display Name</label><input className="input" value={name} onChange={e=>setName(e.target.value)} placeholder="Sung Jinwoo" maxLength={24}/></div>
+        <div style={{marginBottom:'10px'}}><label>@Handle</label><input className="input" value={handle} onChange={e=>setHandle(e.target.value.replace(/[^a-zA-Z0-9_]/g,'').toLowerCase())} placeholder="shadowmonarch" maxLength={20}/></div>
+        <div style={{display:'flex',justifyContent:'flex-end',marginTop:'14px'}}><button className="btn btn-primary" disabled={!canStep} onClick={()=>setStep(1)}>NEXT →</button></div>
+      </div>}
+      {step===1 && <div>
+        <div className="eyebrow" style={{marginBottom:'8px'}}>CHOOSE YOUR AVATAR</div>
+        <div style={{display:'grid',gridTemplateColumns:'repeat(4,1fr)',gap:'8px'}}>
+          {AVATAR_IDS.map(id=><div key={id} onClick={()=>{setAvatar(id);setPhoto(null);}} style={{cursor:'pointer',border:avatar===id&&!photo?'2px solid var(--accent)':'1px solid var(--border)',borderRadius:'8px',padding:'4px',boxShadow:avatar===id&&!photo?'0 0 16px var(--accent-glow)':'none',background:'rgba(0,0,0,.4)'}}><Avatar id={id} size={60}/></div>)}
+        </div>
+        <div style={{marginTop:'12px'}}><label>Or upload a photo</label><input ref={photoRef} type="file" accept="image/*" onChange={handlePhoto} style={{display:'none'}}/><button className="btn btn-sm" onClick={()=>photoRef.current?.click()}>UPLOAD PHOTO</button>
+          {photo && <div style={{marginTop:'8px',display:'flex',alignItems:'center',gap:'10px'}}><img src={photo} style={{width:'60px',height:'60px',borderRadius:'50%',objectFit:'cover',border:'2px solid var(--accent)'}}/><button className="btn btn-sm btn-danger" onClick={()=>setPhoto(null)}>REMOVE</button></div>}
+        </div>
+        <div style={{display:'flex',justifyContent:'space-between',marginTop:'14px'}}><button className="btn" onClick={()=>setStep(0)}>← BACK</button><button className="btn btn-primary" onClick={()=>setStep(2)}>NEXT →</button></div>
+      </div>}
+      {step===2 && <div>
+        <div className="eyebrow" style={{marginBottom:'8px'}}>CHOOSE YOUR CLASS</div>
+        <div style={{display:'grid',gap:'8px'}}>{CLASSES.map(c=>{const locked=c.req.level>1||c.req.shadows;return <div key={c.id} onClick={()=>!locked&&setClassId(c.id)} style={{padding:'10px',border:classId===c.id?'1px solid var(--accent)':'1px solid var(--border)',borderRadius:'6px',background:classId===c.id?'var(--accent-soft)':'rgba(0,0,0,.3)',cursor:locked?'not-allowed':'pointer',opacity:locked?.4:1}}><div style={{display:'flex',justifyContent:'space-between',alignItems:'center'}}><div><div style={{fontFamily:'Orbitron',fontWeight:700,fontSize:'13px',letterSpacing:'.1em',color:'#fff'}}>{c.name}</div><div className="hint" style={{marginTop:'2px',fontSize:'11px'}}>{c.desc}</div></div><div style={{textAlign:'right'}}><span className="rank-badge" style={{color:'var(--accent)',borderColor:'var(--accent)'}}>{c.attr}</span>{locked && <div className="hint" style={{fontSize:'9px',marginTop:'3px'}}>LV {c.req.level}{c.req.shadows?` · ${c.req.shadows} shadows`:''}</div>}</div></div></div>;})}</div>
+        <div style={{display:'flex',justifyContent:'space-between',marginTop:'14px'}}><button className="btn" onClick={()=>setStep(1)}>← BACK</button><button className="btn btn-primary" onClick={()=>onDone({name,handle,avatar,photo,classId})}>ARISE ⚡</button></div>
+      </div>}
+    </div>
+  </div>;
+}
+
+/* ===================== TOP BAR ===================== */
+function TopBar({saveTag}){
+  return <div className="topbar"><div className="logo"><span className="dot"/>SYSTEM</div><div style={{display:'flex',alignItems:'center',gap:'10px'}}><span className={`save-state ${saveTag}`}>{saveTag==='saving'?'SAVING…':'SAVED'}</span><div className="status-pill">ACTIVE</div></div></div>;
+}
+
+/* ===================== HERO ===================== */
+function Hero(){
+  const {s,setModal}=useContext(Ctx);
+  const xpNeeded=xpForLevel(s.level);
+  const pct=Math.min(100,(s.xp/xpNeeded)*100);
+  const title=TITLES.find(t=>t.id===s.profile.activeTitle);
+  const pRank=playerRank(s.level);
+  return <div className="hero">
+    <div className="corner c-tl"/><div className="corner c-tr"/><div className="corner c-bl"/><div className="corner c-br"/>
+    <div className="hero-row">
+      <div className="avatar-frame" onClick={()=>setModal({type:'profile'})} style={{cursor:'pointer'}}>
+        <div className="rune-ring"/>
+        {s.profile.photo? <img src={s.profile.photo} alt=""/>:<Avatar id={s.profile.avatar} size={66}/>}
+      </div>
+      <div style={{flex:1,minWidth:0}}>
+        <div className="hero-name">{s.profile.name||'Unnamed Bearer'}</div>
+        <div className="hero-handle">@{s.profile.handle||'bearer'}</div>
+        {title && <div className="hero-title">{title.name}</div>}
+      </div>
+      <div style={{textAlign:'right'}}>
+        <div className={`rank-badge rank-${pRank==='★'?'SSS':pRank}`} style={{fontSize:'15px',padding:'4px 10px'}}>{pRank}</div>
+        <div className="hint" style={{marginTop:'4px',textAlign:'right'}}>GOLD<br/><b style={{color:'var(--gold)',fontFamily:'Orbitron',fontWeight:700}}>{fmt(s.gold)}</b></div>
+      </div>
+    </div>
+    <div className="lvl-row"><span>LEVEL <b>{s.level}</b></span><span>{fmt(s.xp)} / {fmt(xpNeeded)} XP</span></div>
+    <div className="xp-bar"><div className="xp-fill" style={{width:pct+'%'}}/></div>
+    <div className="mini-stats">
+      <div className="mini-stat"><div className="l">STREAK</div><div className="v">{s.streak||0}</div></div>
+      <div className="mini-stat"><div className="l">SKILLS</div><div className="v">{s.skillPoints}<span style={{fontSize:'10px',color:'var(--muted)'}}> SP</span></div></div>
+      <div className="mini-stat"><div className="l">SHADOWS</div><div className="v">{s.shadows.length}</div></div>
+      <div className="mini-stat"><div className="l">GATES</div><div className="v">{s.dungeonsCleared||0}</div></div>
+    </div>
+  </div>;
+}
+
+function Tabs(){return null;}
+
+/* ===================== NAVBAR ===================== */
+function Navbar(){
+  const {route,setRoute}=useContext(Ctx);
+  const items=[{id:'quests',sym:'◈',label:'Quests'},{id:'dungeons',sym:'⚔',label:'Gates'},{id:'architect',sym:'✦',label:'Architect'},{id:'codex',sym:'❋',label:'Codex'},{id:'links',sym:'⬡',label:'Links'}];
+  return <div className="navbar">{items.map(it=><button key={it.id} className={`nav-btn ${route===it.id?'active':''}`} onClick={()=>setRoute(it.id)}><span className="nav-icon">{it.sym}</span>{it.label}</button>)}</div>;
+}
+
+/* ===================== LOOT POPUP ===================== */
+function LootPopup({relic}){
+  return <div className="loot-pop"><div className={`loot-tier tier-${relic.tier}`}>{relic.tier.toUpperCase()} RELIC ACQUIRED</div><div className="font-display" style={{fontSize:'18px',color:'#fff'}}>{relic.name}</div><div className="hint" style={{marginTop:'2px'}}>Stored in inventory</div></div>;
+}
+
+/* ===================== QUESTS PAGE ===================== */
+function QuestsPage(){
+  const ctx=useContext(Ctx);
+  const {s,setModal,completeQuest,removeQuest}=ctx;
+  const [filter,setFilter]=useState('daily');
+  const t=today();
+  const rewardedToday=s.history[t]?.rewarded||[];
+  const filtered=s.quests.filter(q=>q.type===filter);
+
+  return <>
+    <div className="section">
+      <div className="eyebrow">DAILY OPERATIONS</div>
+      <h1 className="h1-display"><em>QUEST</em> LOG</h1>
+      <p className="subtitle">Complete real-world missions. Earn XP. Level up your actual life. No cheating — every reward is logged.</p>
+    </div>
+    <div className="tabs" style={{justifyContent:'flex-start'}}>
+      {['daily','weekly','custom'].map(f=><button key={f} className={`tab ${filter===f?'active':''}`} onClick={()=>setFilter(f)}>{f}</button>)}
+      <button className="tab" style={{marginLeft:'auto',color:'var(--accent)',borderColor:'var(--accent)'}} onClick={()=>setModal({type:'newquest'})}>+ NEW</button>
+    </div>
+    <div className="section">
+      {filtered.length===0 && <div className="hint" style={{textAlign:'center',padding:'30px',border:'1px dashed var(--border)',borderRadius:'8px'}}>NO {filter.toUpperCase()} QUESTS. FORGE ONE.</div>}
+      {filtered.map(q=>{
+        const done=rewardedToday.includes(q.id);
+        return <div key={q.id} className={`quest ${done?'done':''}`}>
+          <div className="qsym">{q.sym}</div>
+          <div className="qbody">
+            <div className="qname">{q.name}</div>
+            <div className="qmeta"><span className={`qtag`} style={{color:`var(--rank-${q.diff})`}}>{q.diff}</span><span>{DIFF_XP[q.diff]} XP · {q.attr}</span>{done && <span className="rewarded-badge">REWARDED</span>}</div>
+          </div>
+          {!done? <button className="qcheck" onClick={(e)=>completeQuest(q,e)}>✓</button> : <span className="rewarded-badge">✓ DONE</span>}
+          {!q.sys && <button className="btn btn-sm btn-danger" onClick={()=>removeQuest(q.id)} style={{padding:'3px 6px',fontSize:'9px',marginLeft:'4px'}}>×</button>}
+        </div>;
+      })}
+    </div>
+    <div className="section">
+      <div className="card">
+        <div className="eyebrow">SYSTEM INTEGRITY</div>
+        <div className="hint" style={{marginTop:'6px'}}>Each quest can only reward XP once per day. Unchecking and rechecking does not grant additional rewards. Streak resets if no quests are completed in a 24h window.</div>
+      </div>
+    </div>
+  </>;
+}
+
+/* ===================== DUNGEONS PAGE ===================== */
+function DungeonsPage(){
+  const ctx=useContext(Ctx);
+  const {s,setS,completeDungeon,completeFocus,setModal}=ctx;
+  const [tab,setTab]=useState('gates');
+  const [, force]=useState(0);
+  useEffect(()=>{const i=setInterval(()=>force(x=>x+1),1000);return ()=>clearInterval(i);},[]);
+
+  const enterGate=(rank)=>{
+    if(s.level<GATE_REQ[rank])return;
+    const cd=s.dungeons.cooldowns[rank]||0;
+    if(cd>now())return;
+    const d=genDungeon(rank);
+    setS(p=>({...p,dungeons:{...p.dungeons,current:d}}));
+  };
+
+  if(s.dungeons.current){
+    return <DungeonRun dungeon={s.dungeons.current} onComplete={()=>completeDungeon(s.dungeons.current)} onAbort={()=>setS(p=>({...p,dungeons:{...p.dungeons,current:null}}))}/>;
+  }
+
+  return <>
+    <div className="section">
+      <div className="eyebrow">DIMENSIONAL RIFTS</div>
+      <h1 className="h1-display">RED <em>GATES</em></h1>
+      <p className="subtitle">Step inside, defeat the boss through real challenges, extract its shadow. Higher rank → greater XP, deeper cooldown.</p>
+    </div>
+    <div className="tabs">
+      <button className={`tab ${tab==='gates'?'active':''}`} onClick={()=>setTab('gates')}>GATES</button>
+      <button className={`tab ${tab==='focus'?'active':''}`} onClick={()=>setTab('focus')}>FOCUS TIMER</button>
+    </div>
+    {tab==='gates' && <div className="section">
+      <div className="gate-grid">
+        {RANKS.map(r=>{
+          const locked=s.level<GATE_REQ[r];
+          const cd=s.dungeons.cooldowns[r]||0;
+          const cooldown=cd>now();
+          const cdMin=cooldown?Math.ceil((cd-now())/60000):0;
+          const cleared=Object.values(s.dungeons.cooldowns).filter(c=>c).length;
+          return <div key={r} className={`gate ${locked?'locked':''} ${cooldown?'cooldown':''}`} onClick={()=>!locked&&!cooldown&&enterGate(r)}>
+            <div className="gate-bg" style={{backgroundImage:`url(${BOSS_IMG_POOL[RANKS.indexOf(r)%BOSS_IMG_POOL.length]})`}}/>
+            <div className="gate-overlay"/>
+            <div className="gate-content">
+              <div className={`gate-rank rank-${r}`}>{r}-RANK</div>
+              <div>
+                <div className="gate-name">{locked?'SEALED GATE':cooldown?'GATE SEALED':'GATE OPEN'}</div>
+                <div className="gate-info">{locked?`Requires LV ${GATE_REQ[r]}`:cooldown?`Cooldown ${minToHuman(cdMin)}`:`Min XP ${GATE_XP[r]} · ${GATE_CHALS[r]} trials`}</div>
+              </div>
+            </div>
+          </div>;
+        })}
+      </div>
+      <div className="card" style={{marginTop:'14px'}}>
+        <div className="eyebrow">BEARER NOTES</div>
+        <div className="hint" style={{marginTop:'6px',lineHeight:1.6}}>Each gate generates a unique boss with environment and lore. Defeat by clearing physical, mental, memory, reaction and typing trials. On victory: XP, gold, the boss becomes a Shadow Soldier in your army.</div>
+      </div>
+    </div>}
+    {tab==='focus' && <FocusTimer onComplete={completeFocus}/>}
+  </>;
+}
+
+/* ===================== FOCUS TIMER ===================== */
+function FocusTimer({onComplete}){
+  const [minutes,setMinutes]=useState(25);
+  const [running,setRunning]=useState(false);
+  const [remaining,setRemaining]=useState(25*60);
+  const intRef=useRef();
+
+  useEffect(()=>{
+    if(running){intRef.current=setInterval(()=>{setRemaining(r=>{if(r<=1){clearInterval(intRef.current);setRunning(false);onComplete(minutes);return minutes*60;}return r-1;});},1000);}
+    return ()=>clearInterval(intRef.current);
+  },[running,minutes,onComplete]);
+
+  const pct=(remaining/(minutes*60))*100;
+  const r=110, c=2*Math.PI*r;
+  const off=c-(c*(1-pct/100));
+
+  const start=()=>{setRemaining(minutes*60);setRunning(true);};
+  const stop=()=>{setRunning(false);setRemaining(minutes*60);};
+
+  return <div className="section">
+    <div className="card" style={{textAlign:'center'}}>
+      <div className="eyebrow">DEEP WORK</div>
+      <h2 className="font-display" style={{fontSize:'22px',marginBottom:'8px'}}>FOCUS PROTOCOL</h2>
+      <div style={{position:'relative',width:'260px',height:'260px',margin:'18px auto'}}>
+        <svg width="260" height="260" style={{transform:'rotate(-90deg)'}}>
+          <circle cx="130" cy="130" r={r} fill="none" stroke="rgba(34,211,238,.1)" strokeWidth="6"/>
+          <circle cx="130" cy="130" r={r} fill="none" stroke="var(--accent)" strokeWidth="6" strokeDasharray={c} strokeDashoffset={off} strokeLinecap="round" style={{filter:'drop-shadow(0 0 8px var(--accent))',transition:'stroke-dashoffset 1s linear'}}/>
+        </svg>
+        <div style={{position:'absolute',inset:0,display:'flex',flexDirection:'column',alignItems:'center',justifyContent:'center'}}>
+          <div className="font-tech" style={{fontSize:'48px',fontWeight:900,color:'#fff',textShadow:'0 0 16px var(--accent-glow)'}}>{String(Math.floor(remaining/60)).padStart(2,'0')}:{String(remaining%60).padStart(2,'0')}</div>
+          <div className="hint" style={{marginTop:'4px'}}>{running?'CONCENTRATE':'READY'}</div>
+        </div>
+      </div>
+      {!running && <div style={{display:'flex',gap:'6px',justifyContent:'center',flexWrap:'wrap',marginBottom:'12px'}}>
+        {[15,25,45,60].map(m=><button key={m} className={`btn btn-sm ${minutes===m?'btn-primary':''}`} onClick={()=>{setMinutes(m);setRemaining(m*60);}}>{m}m</button>)}
+      </div>}
+      {!running? <button className="btn btn-primary" onClick={start}>BEGIN</button>:<button className="btn btn-danger" onClick={stop}>ABORT</button>}
+      <div className="hint" style={{marginTop:'10px'}}>Earn {minutes*4} FOC XP on completion. 45m+ sessions × 1.5 with Deep Dive skill.</div>
+    </div>
+  </div>;
+}
+
+/* LevelUpOverlay already defined above */
+
+/* ===================== DUNGEON RUN ===================== */
+function DungeonRun({dungeon,onComplete,onAbort}){
+  const [phase,setPhase]=useState('briefing'); // briefing, challenge, victory
+  const [chalIdx,setChalIdx]=useState(0);
+  const totalChals=dungeon.chals;
+  const chalSeq=useMemo(()=>{
+    const pool=['physical','typing','math','memory','reaction'];
+    const seq=[];
+    for(let i=0;i<totalChals;i++)seq.push(pool[i%pool.length]);
+    // shuffle
+    return seq.sort(()=>Math.random()-0.5);
+  },[totalChals]);
+
+  if(phase==='briefing'){
+    return <div className="chal-screen">
+      <div className="chal-bar">
+        <div><div className={`rank-badge rank-${dungeon.rank}`}>{dungeon.rank}-RANK GATE</div><div className="boss" style={{marginTop:'4px'}}>{dungeon.name} {dungeon.title}</div></div>
+        <button className="btn btn-sm btn-danger" onClick={onAbort}>ABORT</button>
+      </div>
+      <div className="boss-splash"><img src={dungeon.img} alt=""/><div className="ov"><div className="eyebrow">{dungeon.env}</div><div className="font-display" style={{fontSize:'24px',color:'#fff'}}>{dungeon.name}</div><div style={{fontFamily:'Cinzel',color:'var(--accent)'}}>{dungeon.title}</div></div></div>
+      <div className="card"><div className="eyebrow">BOSS LORE</div><div className="hint" style={{marginTop:'8px',lineHeight:1.6,fontSize:'13px'}}>{dungeon.lore}</div></div>
+      <div style={{marginTop:'14px',textAlign:'center'}}>
+        <div className="hint">{totalChals} trial{totalChals>1?'s':''} stand between you and victory.</div>
+        <button className="btn btn-primary" style={{marginTop:'10px'}} onClick={()=>setPhase('challenge')}>ENTER GATE ⚡</button>
+      </div>
+    </div>;
+  }
+
+  if(phase==='victory'){
+    return <div className="chal-screen" style={{textAlign:'center',paddingTop:'40px'}}>
+      <div className="rays" style={{position:'absolute',inset:0,opacity:.1,background:'conic-gradient(from 0deg,transparent 0deg,var(--accent) 5deg,transparent 10deg,transparent 30deg,var(--accent) 35deg,transparent 40deg)',animation:'spin 6s linear infinite'}}/>
+      <div className="eyebrow" style={{color:'var(--gold)'}}>VICTORY</div>
+      <h1 className="font-display" style={{fontSize:'40px',color:'#fff',textShadow:'0 0 20px var(--accent-glow)',margin:'8px 0'}}>BOSS DEFEATED</h1>
+      <div className="font-tech" style={{fontSize:'14px',color:'var(--accent)',marginBottom:'14px'}}>{dungeon.name} {dungeon.title}</div>
+      <div className="boss-splash" style={{maxWidth:'400px',margin:'0 auto'}}><img src={dungeon.img} alt="" style={{filter:'saturate(.4) brightness(.6) hue-rotate(200deg)'}}/><div className="ov" style={{justifyContent:'center',alignItems:'center'}}><div className="font-display" style={{fontSize:'30px',color:'#fff'}}>ARISE</div></div></div>
+      <div style={{margin:'14px 0'}}>
+        <div className="font-tech" style={{color:'var(--accent)',fontSize:'12px'}}>REWARDS</div>
+        <div style={{display:'flex',gap:'10px',justifyContent:'center',marginTop:'8px',flexWrap:'wrap'}}>
+          <div className="card" style={{padding:'8px 14px'}}><div className="hint">XP</div><div className="font-tech" style={{color:'var(--accent)',fontSize:'18px',fontWeight:700}}>+{GATE_XP[dungeon.rank]}</div></div>
+          <div className="card" style={{padding:'8px 14px'}}><div className="hint">GOLD</div><div className="font-tech" style={{color:'var(--gold)',fontSize:'18px',fontWeight:700}}>+{GATE_GOLD[dungeon.rank]}</div></div>
+          <div className="card" style={{padding:'8px 14px'}}><div className="hint">SHADOW</div><div className="font-tech" style={{color:'var(--purple)',fontSize:'14px',fontWeight:700}}>EXTRACTED</div></div>
+        </div>
+      </div>
+      <button className="btn btn-primary" onClick={onComplete}>RETURN ⚡</button>
+    </div>;
+  }
+
+  const cType=chalSeq[chalIdx];
+  const nextChal=()=>{if(chalIdx+1>=totalChals)setPhase('victory');else setChalIdx(chalIdx+1);};
+
+  return <div className="chal-screen">
+    <div className="chal-bar">
+      <div><div className={`rank-badge rank-${dungeon.rank}`}>{dungeon.rank}</div><div className="boss" style={{marginTop:'2px'}}>{dungeon.name}</div></div>
+      <div style={{textAlign:'right'}}>
+        <div className="hint">TRIAL {chalIdx+1} / {totalChals}</div>
+        <div style={{display:'flex',gap:'3px',marginTop:'4px'}}>{Array(totalChals).fill(0).map((_,i)=><div key={i} style={{width:'24px',height:'4px',background:i<chalIdx?'var(--emerald)':i===chalIdx?'var(--accent)':'rgba(255,255,255,.1)',borderRadius:'2px'}}/>)}</div>
+      </div>
+    </div>
+    {cType==='physical' && <PhysicalChal rank={dungeon.rank} onDone={nextChal}/>}
+    {cType==='typing' && <TypingChal rank={dungeon.rank} onDone={nextChal} boss={dungeon}/>}
+    {cType==='math' && <MathChal rank={dungeon.rank} onDone={nextChal}/>}
+    {cType==='memory' && <MemoryChal rank={dungeon.rank} onDone={nextChal}/>}
+    {cType==='reaction' && <ReactionChal rank={dungeon.rank} onDone={nextChal}/>}
+  </div>;
+}
+
+const PHYS_EXERCISES={
+  E:['10 push-ups','15 squats','30s plank'],
+  D:['20 push-ups','30 squats','60s plank','20 lunges'],
+  C:['30 push-ups','50 squats','90s plank','30 burpees'],
+  B:['50 push-ups','70 squats','120s plank','40 burpees'],
+  A:['70 push-ups','100 squats','180s plank','60 burpees'],
+  S:['90 push-ups','150 squats','240s plank','80 burpees'],
+  SS:['100 push-ups (set 1)','200 squats','300s plank','100 burpees'],
+  SSS:['100 push-ups','200 squats','5min plank','100 burpees']
+};
+function PhysicalChal({rank,onDone}){
+  const ex=useMemo(()=>pickRand(PHYS_EXERCISES[rank]||PHYS_EXERCISES.E),[rank]);
+  const [confirmed,setConfirmed]=useState(false);
+  return <div>
+    <div className="chal-step">PHYSICAL TRIAL</div>
+    <div className="card" style={{textAlign:'center',padding:'30px 14px'}}>
+      <div className="hint">YOUR BODY IS THE GATE</div>
+      <div className="font-display" style={{fontSize:'32px',color:'#fff',margin:'14px 0',textShadow:'0 0 14px var(--accent-glow)'}}>{ex}</div>
+      <div className="hint">Complete the exercise in the physical world. Self-confirm — the System trusts your discipline.</div>
+      {!confirmed?<button className="btn btn-primary" style={{marginTop:'16px'}} onClick={()=>setConfirmed(true)}>I HAVE COMPLETED THIS</button>:<button className="btn btn-primary" style={{marginTop:'16px'}} onClick={onDone}>ADVANCE ⚡</button>}
+    </div>
+  </div>;
+}
+
+const TYPE_TEXTS={
+  E:'shadows gather at dusk',
+  D:'the gate hums with restless power',
+  C:'rise from ashes hunter of worlds',
+  B:'arise from the void and claim what is yours',
+  A:'the monarch walks through dimensions ruled by silence',
+  S:'beneath the broken sky the shadow soldiers swear their oath in eternity',
+  SS:'i am the king of the dead and my shadows do not bow to gods or men',
+  SSS:'the abyss recognized my sovereignty when i carved my name into the bones of fallen titans'
+};
+function TypingChal({rank,onDone,boss}){
+  const target=useMemo(()=>TYPE_TEXTS[rank]||TYPE_TEXTS.E,[rank]);
+  const [typed,setTyped]=useState('');
+  useEffect(()=>{if(typed.length>=target.length){
+    let ok=0; for(let i=0;i<target.length;i++) if(typed[i]===target[i])ok++;
+    const acc=ok/target.length;
+    if(acc>=0.85)setTimeout(onDone,400);else setTyped('');
+  }},[typed,target,onDone]);
+  return <div>
+    <div className="chal-step">TYPING TRIAL · 85% ACCURACY TO PASS</div>
+    <div className="type-text">{target.split('').map((c,i)=>{const k=typed[i];const cls=k===undefined?(i===typed.length?'cur':''):(k===c?'ok':'bad');return <span key={i} className={cls}>{c}</span>;})}</div>
+    <input className="input" autoFocus value={typed} onChange={e=>setTyped(e.target.value)} placeholder="Begin typing…" style={{fontFamily:'Share Tech Mono',fontSize:'16px'}}/>
+    <div className="hint" style={{marginTop:'8px'}}>{typed.length}/{target.length} characters</div>
+  </div>;
+}
+
+function MathChal({rank,onDone}){
+  const [n,setN]=useState(0);
+  const target=useMemo(()=>({E:3,D:4,C:5,B:6,A:7,S:8,SS:10,SSS:12}[rank]||3),[rank]);
+  const [q,setQ]=useState(()=>genQ(rank));
+  const [a,setA]=useState('');
+  const [t,setT]=useState(({E:60,D:60,C:50,B:45,A:40,S:35,SS:30,SSS:25}[rank]||60));
+  const [bad,setBad]=useState(false);
+  function genQ(r){
+    const max={E:10,D:15,C:25,B:40,A:60,S:90,SS:140,SSS:200}[r]||10;
+    const ops=r==='E'||r==='D'?['+','-']:r==='C'||r==='B'?['+','-','×']:['+','-','×','÷'];
+    const op=pickRand(ops);
+    let a,b,ans;
+    if(op==='+'){a=1+Math.floor(Math.random()*max);b=1+Math.floor(Math.random()*max);ans=a+b;}
+    else if(op==='-'){a=1+Math.floor(Math.random()*max);b=1+Math.floor(Math.random()*a);ans=a-b;}
+    else if(op==='×'){a=2+Math.floor(Math.random()*12);b=2+Math.floor(Math.random()*12);ans=a*b;}
+    else {b=2+Math.floor(Math.random()*9);ans=2+Math.floor(Math.random()*12);a=b*ans;}
+    return {a,b,op,ans};
+  }
+  useEffect(()=>{const i=setInterval(()=>setT(x=>x>0?x-1:0),1000);return ()=>clearInterval(i);},[]);
+  useEffect(()=>{if(t===0){setBad(true);setTimeout(()=>{setN(0);setQ(genQ(rank));setT(60);setBad(false);},500);}},[t,rank]);
+  const submit=()=>{
+    if(parseInt(a)===q.ans){const next=n+1;if(next>=target){onDone();return;}setN(next);setQ(genQ(rank));setA('');}
+    else{setBad(true);setA('');setTimeout(()=>setBad(false),400);}
+  };
+  return <div className={bad?'shake':''}>
+    <div className="chal-step">MATH TRIAL · {target} EQUATIONS</div>
+    <div className="timer">{String(Math.floor(t/60)).padStart(2,'0')}:{String(t%60).padStart(2,'0')}</div>
+    <div className="card" style={{textAlign:'center',padding:'30px 14px',marginTop:'10px'}}>
+      <div className="hint">{n}/{target} SOLVED</div>
+      <div className="font-tech" style={{fontSize:'40px',color:'#fff',margin:'14px 0',fontWeight:900,textShadow:'0 0 14px var(--accent-glow)'}}>{q.a} {q.op} {q.b} = ?</div>
+      <input className="input" type="number" autoFocus value={a} onChange={e=>setA(e.target.value)} onKeyDown={e=>e.key==='Enter'&&submit()} style={{maxWidth:'200px',margin:'0 auto',textAlign:'center',fontSize:'22px',fontFamily:'Orbitron'}}/>
+      <div><button className="btn btn-primary" style={{marginTop:'10px'}} onClick={submit}>SUBMIT</button></div>
+    </div>
+  </div>;
+}
+
+function MemoryChal({rank,onDone}){
+  const size=useMemo(()=>({E:3,D:3,C:4,B:4,A:5,S:5,SS:6,SSS:6}[rank]||3),[rank]);
+  const lit=useMemo(()=>{const total=size*size;const count=Math.max(3,Math.floor(total/3));const idxs=[];while(idxs.length<count){const i=Math.floor(Math.random()*total);if(!idxs.includes(i))idxs.push(i);}return idxs;},[size]);
+  const [showing,setShowing]=useState(true);
+  const [guesses,setGuesses]=useState([]);
+  const [result,setResult]=useState(null);
+  useEffect(()=>{const t=setTimeout(()=>setShowing(false),2500+size*200);return ()=>clearTimeout(t);},[size]);
+  useEffect(()=>{if(guesses.length===lit.length){const correct=guesses.filter(g=>lit.includes(g));const acc=correct.length/lit.length;setResult({acc,correct});setTimeout(()=>{if(acc>=0.7)onDone();else{setGuesses([]);setResult(null);setShowing(true);setTimeout(()=>setShowing(false),2500+size*200);}},900);}},[guesses,lit,onDone,size]);
+  const click=i=>{if(showing||result)return;if(!guesses.includes(i))setGuesses([...guesses,i]);};
+  return <div>
+    <div className="chal-step">MEMORY TRIAL · RECALL LIT CELLS</div>
+    <div className="hint" style={{textAlign:'center',marginBottom:'10px'}}>{showing?'OBSERVE…':result?(result.acc>=0.7?'CORRECT':'FAILED — RETRY'):'TAP CELLS THAT WERE LIT'}</div>
+    <div className="mem-grid" style={{gridTemplateColumns:`repeat(${size},1fr)`}}>
+      {Array(size*size).fill(0).map((_,i)=>{
+        let cls='mem-cell';
+        if(showing&&lit.includes(i))cls+=' lit';
+        else if(result){if(lit.includes(i)&&guesses.includes(i))cls+=' correct';else if(guesses.includes(i)&&!lit.includes(i))cls+=' wrong';else if(lit.includes(i))cls+=' lit';}
+        else if(guesses.includes(i))cls+=' guess';
+        return <div key={i} className={cls} onClick={()=>click(i)}/>;
+      })}
+    </div>
+  </div>;
+}
+
+function ReactionChal({rank,onDone}){
+  const total=useMemo(()=>({E:4,D:5,C:6,B:8,A:10,S:12,SS:15,SSS:20}[rank]||5),[rank]);
+  const dur=useMemo(()=>({E:1500,D:1300,C:1100,B:900,A:750,S:600,SS:500,SSS:400}[rank]||1500),[rank]);
+  const [hit,setHit]=useState(0);
+  const [miss,setMiss]=useState(0);
+  const [target,setTarget]=useState(null);
+  useEffect(()=>{
+    if(hit>=total){onDone();return;}
+    if(miss>=3){setHit(0);setMiss(0);setTarget(null);return;}
+    const t=setTimeout(()=>{setTarget({x:Math.random()*82+4,y:Math.random()*82+4,id:uid(),t:now()});},200);
+    return ()=>clearTimeout(t);
+  },[hit,miss,total,onDone]);
+  useEffect(()=>{if(!target)return;const t=setTimeout(()=>{setMiss(m=>m+1);setTarget(null);},dur);return ()=>clearTimeout(t);},[target,dur]);
+  const click=()=>{setTarget(null);setHit(h=>h+1);};
+  return <div>
+    <div className="chal-step">REACTION TRIAL · TAP {total} TARGETS · MISS 3 FAILS</div>
+    <div style={{display:'flex',justifyContent:'space-between',padding:'6px 0'}}>
+      <div className="hint">HITS: <b style={{color:'var(--emerald)'}}>{hit}/{total}</b></div>
+      <div className="hint">MISSES: <b style={{color:'var(--crimson)'}}>{miss}/3</b></div>
+    </div>
+    <div className="react-field">
+      {target && <div className="react-target" style={{left:target.x+'%',top:target.y+'%'}} onClick={click}/>}
+    </div>
+  </div>;
+}
+
+/* ===================== ARCHITECT PAGE ===================== */
+function ArchitectPage(){
+  const {s,setApiKey,pushChat,resetChat,setModal}=useContext(Ctx);
+  const [input,setInput]=useState('');
+  const [busy,setBusy]=useState(false);
+  const [err,setErr]=useState(null);
+  const scrollRef=useRef();
+  useEffect(()=>{if(scrollRef.current)scrollRef.current.scrollTop=scrollRef.current.scrollHeight;},[s.chatHistory]);
+  const send=async()=>{
+    if(!input.trim()||busy)return;
+    if(!s.apiKey){setModal({type:'apikey'});return;}
+    const msg={role:'user',content:input.trim()};
+    pushChat(msg);setInput('');setBusy(true);setErr(null);
+    const cls=CLASSES.find(c=>c.id===s.profile.classId);
+    const tit=TITLES.find(t=>t.id===s.profile.activeTitle);
+    const pRank=playerRank(s.level);
+    const sysPrompt=`You are THE ARCHITECT — the voice of an invisible System that governs a real-life RPG. You address the Bearer in commanding, cinematic Solo-Leveling style. Be concise, impactful, operational. Propose REAL missions tied to attributes (STR, FOC, VIT, WIS, CHA, ORD) with difficulty (E/D/C/B/A/S). Identify obstacles as potential bosses. Speak in second person.\n\nCURRENT BEARER:\n- Name: ${s.profile.name} (@${s.profile.handle})\n- Class: ${cls?.name||'Unknown'}\n- Title: ${tit?.name||'None'}\n- Level: ${s.level} | Rank: ${pRank}\n- XP: ${s.xp}/${xpForLevel(s.level)} | Total earned: ${s.totalXpEarned||0}\n- Gold: ${s.gold} | Streak: ${s.streak||0}d\n- Attributes: STR ${s.attrs.STR} · FOC ${s.attrs.FOC} · VIT ${s.attrs.VIT} · WIS ${s.attrs.WIS} · CHA ${s.attrs.CHA} · ORD ${s.attrs.ORD}\n- Active skills: ${s.ownedSkills.join(', ')||'none'}\n- Shadows extracted: ${s.shadows.length}\n- Dungeons cleared: ${s.dungeonsCleared||0}\n- Total focus minutes: ${s.totalFocusMin||0}`;
+    try{
+      const msgs=[...s.chatHistory,msg].map(m=>({role:m.role,content:m.content}));
+      const maxTok=s.ownedSkills.includes('emperor')?1500:1000;
+      const r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'Content-Type':'application/json','x-api-key':s.apiKey,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:maxTok,system:sysPrompt,messages:msgs})});
+      const d=await r.json();
+      if(d.error){throw new Error(d.error.message||'Unknown error');}
+      const text=d.content?.filter(c=>c.type==='text').map(c=>c.text).join('\n')||'(no response)';
+      pushChat({role:'assistant',content:text});
+    }catch(e){setErr(e.message);}
+    setBusy(false);
+  };
+  return <>
+    <div className="section">
+      <div className="eyebrow">AI-POWERED EVOLUTION</div>
+      <h1 className="h1-display">THE <em>ARCHITECT</em></h1>
+      <p className="subtitle">Receive missions calibrated to your bearer. The Architect reads your stats and forges paths only you can walk.</p>
+    </div>
+    <div className="section">
+      {!s.apiKey && <div className="card" style={{marginBottom:'12px',borderColor:'var(--gold)'}}>
+        <div className="eyebrow" style={{color:'var(--gold)'}}>API KEY REQUIRED</div>
+        <div className="hint" style={{marginTop:'6px'}}>The Architect channels Claude. Paste your own Anthropic API key — it stays in your browser and never leaves your device.</div>
+        <button className="btn btn-primary" style={{marginTop:'10px'}} onClick={()=>setModal({type:'apikey'})}>SET API KEY</button>
+      </div>}
+      <div className="card" style={{minHeight:'320px',maxHeight:'460px',display:'flex',flexDirection:'column'}}>
+        <div style={{display:'flex',justifyContent:'space-between',alignItems:'center',marginBottom:'8px'}}>
+          <div className="eyebrow">CHANNEL OPEN</div>
+          <div style={{display:'flex',gap:'6px'}}><button className="btn btn-sm" onClick={()=>setModal({type:'apikey'})}>KEY</button><button className="btn btn-sm btn-danger" onClick={resetChat}>CLEAR</button></div>
+        </div>
+        <div ref={scrollRef} style={{flex:1,overflowY:'auto',padding:'4px 0'}}>
+          {s.chatHistory.length===0 && <div className="hint" style={{textAlign:'center',padding:'30px 0'}}>The channel is silent. Speak to the Architect.</div>}
+          {s.chatHistory.map((m,i)=><div key={i} className={`chat-msg ${m.role}`}><div className="chat-bubble">{m.content}</div></div>)}
+          {busy && <div className="chat-msg assistant"><div className="chat-bubble"><span className="font-mono" style={{color:'var(--accent)'}}>⌖ analyzing…</span></div></div>}
+          {err && <div className="card" style={{borderColor:'var(--crimson)',marginTop:'8px'}}><div className="hint" style={{color:'var(--crimson)'}}>SYSTEM ERROR: {err}</div></div>}
+        </div>
+        <div style={{display:'flex',gap:'6px',marginTop:'10px'}}>
+          <input className="input" placeholder="Architect, I want to…" value={input} onChange={e=>setInput(e.target.value)} onKeyDown={e=>e.key==='Enter'&&send()}/>
+          <button className="btn btn-primary" disabled={busy||!input.trim()} onClick={send}>SEND</button>
+        </div>
+      </div>
+      <div className="card" style={{marginTop:'12px'}}>
+        <div className="eyebrow">PROMPTS TO TRY</div>
+        <div style={{display:'flex',flexDirection:'column',gap:'4px',marginTop:'8px'}}>
+          {['Architect, design my path for this week.','Identify my biggest obstacle and name it as a boss.','Forge me 3 new daily quests calibrated to my class.','Tell me what skill to learn next.'].map((p,i)=><button key={i} className="btn btn-sm" style={{justifyContent:'flex-start',textAlign:'left',whiteSpace:'normal',padding:'7px 10px'}} onClick={()=>setInput(p)}>{p}</button>)}
+        </div>
+      </div>
+    </div>
+  </>;
+}
+
+/* ===================== CODEX PAGE ===================== */
+function CodexPage(){
+  const [tab,setTab]=useState('stats');
+  return <>
+    <div className="section">
+      <div className="eyebrow">BEARER ARCHIVE</div>
+      <h1 className="h1-display">THE <em>CODEX</em></h1>
+      <p className="subtitle">Every shadow extracted, every title earned, every page of your bearer's record — preserved here.</p>
+    </div>
+    <div className="tabs">{['stats','skills','titles','relics','shadows','chronicle'].map(t=><button key={t} className={`tab ${tab===t?'active':''}`} onClick={()=>setTab(t)}>{t}</button>)}</div>
+    {tab==='stats' && <StatsPanel/>}
+    {tab==='skills' && <SkillsPanel/>}
+    {tab==='titles' && <TitlesPanel/>}
+    {tab==='relics' && <RelicsPanel/>}
+    {tab==='shadows' && <ShadowsPanel/>}
+    {tab==='chronicle' && <ChroniclePanel/>}
+  </>;
+}
+
+function Stat({l,v}){return <div className="mini-stat"><div className="l">{l}</div><div className="v">{v}</div></div>;}
+
+function StatsPanel(){
+  const {s}=useContext(Ctx);
+  const size=280, cx=size/2, cy=size/2, R=110;
+  const vals=ATTRS.map(a=>s.attrs[a]||0);
+  const max=Math.max(50,...vals);
+  const points=ATTRS.map((a,i)=>{const ang=-Math.PI/2+(2*Math.PI*i)/ATTRS.length;const r=(s.attrs[a]||0)/max*R;return [cx+Math.cos(ang)*r,cy+Math.sin(ang)*r];});
+  const ringPoints=k=>ATTRS.map((a,i)=>{const ang=-Math.PI/2+(2*Math.PI*i)/ATTRS.length;return `${cx+Math.cos(ang)*R*k},${cy+Math.sin(ang)*R*k}`;}).join(' ');
+  return <div className="section">
+    <div className="card">
+      <div className="eyebrow">ATTRIBUTE RADAR</div>
+      <div className="radar-wrap">
+        <svg width={size} height={size}>
+          {[.25,.5,.75,1].map((k,i)=><polygon key={i} points={ringPoints(k)} fill="none" stroke="rgba(34,211,238,.15)" strokeWidth="1"/>)}
+          {ATTRS.map((a,i)=>{const ang=-Math.PI/2+(2*Math.PI*i)/ATTRS.length;return <line key={a} x1={cx} y1={cy} x2={cx+Math.cos(ang)*R} y2={cy+Math.sin(ang)*R} stroke="rgba(34,211,238,.1)"/>;})}
+          <polygon points={points.map(p=>p.join(',')).join(' ')} fill="rgba(168,85,247,.25)" stroke="var(--purple)" strokeWidth="2" style={{filter:'drop-shadow(0 0 8px var(--purple-glow))'}}/>
+          {points.map((p,i)=><circle key={i} cx={p[0]} cy={p[1]} r="3" fill="var(--accent)"/>)}
+          {ATTRS.map((a,i)=>{const ang=-Math.PI/2+(2*Math.PI*i)/ATTRS.length;const x=cx+Math.cos(ang)*(R+22);const y=cy+Math.sin(ang)*(R+22);return <text key={a} x={x} y={y} fill="var(--accent)" fontSize="10" fontFamily="Orbitron" textAnchor="middle" alignmentBaseline="middle" style={{letterSpacing:'.1em'}}>{a}</text>;})}
+        </svg>
+      </div>
+      <div style={{display:'grid',gridTemplateColumns:'repeat(3,1fr)',gap:'6px',marginTop:'10px'}}>
+        {ATTRS.map(a=><div key={a} className="mini-stat"><div className="l">{a}</div><div className="v">{s.attrs[a]||0}</div></div>)}
+      </div>
+    </div>
+    <div className="card" style={{marginTop:'12px'}}>
+      <div className="eyebrow">LIFETIME RECORD</div>
+      <div style={{display:'grid',gridTemplateColumns:'1fr 1fr',gap:'6px',marginTop:'8px'}}>
+        <Stat l="Quests Done" v={s.totalQuestsDone||0}/>
+        <Stat l="Gates Cleared" v={s.dungeonsCleared||0}/>
+        <Stat l="Focus Minutes" v={s.totalFocusMin||0}/>
+        <Stat l="Shadows" v={s.shadows.length}/>
+        <Stat l="Total XP" v={fmt(s.totalXpEarned||0)}/>
+        <Stat l="Gold" v={fmt(s.gold)}/>
+        <Stat l="Streak" v={s.streak||0}/>
+        <Stat l="XP Mult" v={(s.permaXpMult||1).toFixed(2)+'×'}/>
+      </div>
+    </div>
+    <div className="card" style={{marginTop:'12px'}}>
+      <div className="eyebrow">ACTIVE BUFFS</div>
+      {s.buffs.filter(b=>b.expiresAt>now()).length===0 && <div className="hint" style={{marginTop:'6px'}}>No active buffs.</div>}
+      {s.buffs.filter(b=>b.expiresAt>now()).map(b=><div key={b.id} className="hint" style={{padding:'4px 0',color:'var(--accent)'}}>×{b.mult} {b.attr||'ALL'} · {Math.ceil((b.expiresAt-now())/60000)}m left</div>)}
+    </div>
+  </div>;
+}
+
+function SkillsPanel(){
+  const {s,learnSkill}=useContext(Ctx);
+  return <div className="section">
+    <div className="card" style={{marginBottom:'10px'}}>
+      <div className="eyebrow">SKILL POINTS AVAILABLE</div>
+      <div className="font-tech" style={{fontSize:'30px',color:'var(--accent)',fontWeight:900}}>{s.skillPoints}</div>
+      <div className="hint">Earn 1 SP per level. Spend in any of the 6 attribute branches.</div>
+    </div>
+    {Object.entries(SKILLS).map(([branch,list])=><div key={branch} className="tree-branch">
+      <h4>{ATTR_NAMES[branch]} · {branch}</h4>
+      <div className="tree-row">
+        {list.map(sk=>{
+          const owned=s.ownedSkills.includes(sk.id);
+          const reqMet=!sk.req||sk.req.every(r=>s.ownedSkills.includes(r));
+          const lvlMet=!sk.lvl||s.level>=sk.lvl;
+          const canBuy=!owned&&reqMet&&lvlMet&&s.skillPoints>=sk.cost;
+          const locked=!owned&&(!reqMet||!lvlMet);
+          return <div key={sk.id} className={`tree-node ${owned?'owned':''} ${locked?'locked':''}`} onClick={()=>canBuy&&learnSkill(branch,sk.id)} title={sk.desc}>
+            <div className="sym">{sk.sym}</div>
+            <div className="nm">{sk.name}</div>
+            <div className="hint" style={{fontSize:'9px',marginTop:'2px'}}>{owned?'OWNED':locked?(sk.lvl&&s.level<sk.lvl?`LV ${sk.lvl}`:'LOCKED'):`${sk.cost} SP`}</div>
+          </div>;
+        })}
+      </div>
+      <div className="hint" style={{marginTop:'6px',fontSize:'10px',lineHeight:1.5}}>{list.map(sk=>s.ownedSkills.includes(sk.id)?<div key={sk.id} style={{color:'var(--accent)'}}>{sk.sym} {sk.name}: {sk.desc}</div>:null)}</div>
+    </div>)}
+  </div>;
+}
+
+function TitlesPanel(){
+  const {s,equipTitle}=useContext(Ctx);
+  return <div className="section">
+    {TITLES.map(t=>{
+      const owned=s.ownedTitles.includes(t.id);
+      const active=s.profile.activeTitle===t.id;
+      return <div key={t.id} onClick={()=>owned&&equipTitle(t.id)} style={{padding:'10px',marginBottom:'6px',border:active?'1px solid var(--accent)':'1px solid var(--border)',borderRadius:'6px',background:active?'var(--accent-soft)':'rgba(0,0,0,.3)',cursor:owned?'pointer':'not-allowed',opacity:owned?1:.4,display:'flex',justifyContent:'space-between',alignItems:'center'}}>
+        <div>
+          <div className="font-display" style={{fontSize:'14px',color:'#fff',letterSpacing:'.04em'}}>{t.name}</div>
+          <div className="hint" style={{fontSize:'10px',marginTop:'2px'}}>{owned?(active?'EQUIPPED':'TAP TO EQUIP'):'LOCKED'}</div>
+        </div>
+        {active && <span className="rank-badge" style={{color:'var(--accent)',borderColor:'var(--accent)'}}>★</span>}
+      </div>;
+    })}
+  </div>;
+}
+
+function relicDesc(e){
+  if(e.type==='buff_timed')return `×${e.mult} XP for ${e.hours}h${e.attr?' to '+e.attr:''}`;
+  if(e.type==='instant_xp')return `+${e.amount} instant XP`;
+  if(e.type==='attr')return `+${e.amount} ${e.attr}`;
+  if(e.type==='perma_mult')return `+${(e.amount*100).toFixed(0)}% permanent XP`;
+  return '';
+}
+
+function RelicsPanel(){
+  const {s,useRelic}=useContext(Ctx);
+  if(s.relics.length===0)return <div className="section"><div className="hint" style={{textAlign:'center',padding:'30px',border:'1px dashed var(--border)',borderRadius:'8px'}}>NO RELICS. EARN THEM FROM QUESTS AND GATES.</div></div>;
+  const grouped=s.relics.reduce((a,r)=>{a[r.tier]=a[r.tier]||[];a[r.tier].push(r);return a;},{});
+  const order=['mythic','legendary','epic','rare','common'];
+  return <div className="section">
+    {order.filter(t=>grouped[t]).map(tier=><div key={tier} style={{marginBottom:'14px'}}>
+      <div className={`loot-tier tier-${tier}`} style={{marginBottom:'6px'}}>{tier.toUpperCase()} · {grouped[tier].length}</div>
+      <div style={{display:'grid',gridTemplateColumns:'1fr 1fr',gap:'6px'}}>
+        {grouped[tier].map(r=><div key={r.id} className="card" style={{padding:'10px'}}>
+          <div className="font-display" style={{fontSize:'13px',color:'#fff'}}>{r.name}</div>
+          <div className="hint" style={{fontSize:'10px',marginTop:'2px'}}>{relicDesc(r.effect)}</div>
+          <button className="btn btn-sm" style={{marginTop:'6px'}} onClick={()=>useRelic(r.id)}>USE</button>
+        </div>)}
+      </div>
+    </div>)}
+  </div>;
+}
+
+function ShadowsPanel(){
+  const {s}=useContext(Ctx);
+  if(s.shadows.length===0)return <div className="section"><div className="hint" style={{textAlign:'center',padding:'30px',border:'1px dashed var(--border)',borderRadius:'8px'}}>NO SHADOWS YET. CLEAR GATES TO EXTRACT BOSSES.</div></div>;
+  return <div className="section">
+    <div style={{display:'grid',gridTemplateColumns:'1fr 1fr',gap:'8px'}}>
+      {s.shadows.map(sh=><div key={sh.id} className="shadow-card">
+        <img src={sh.img} alt=""/>
+        <div className="ov">
+          <div className={`rank-badge rank-${sh.rank}`} style={{alignSelf:'flex-start',fontSize:'9px',padding:'1px 5px'}}>{sh.rank}</div>
+          <div className="nm">{sh.name}</div>
+          <div className="or">{sh.env}</div>
+        </div>
+      </div>)}
+    </div>
+  </div>;
+}
+
+function ChroniclePanel(){
+  const {s,addChronicle,removeChronicle}=useContext(Ctx);
+  const [text,setText]=useState('');
+  const submit=()=>{if(!text.trim())return;addChronicle(text.trim());setText('');};
+  return <div className="section">
+    <div className="card" style={{marginBottom:'10px'}}>
+      <div className="eyebrow">NEW ENTRY</div>
+      <textarea className="textarea" value={text} onChange={e=>setText(e.target.value)} placeholder="The day's record…" style={{marginTop:'6px'}}/>
+      <button className="btn btn-primary" style={{marginTop:'8px'}} onClick={submit}>INSCRIBE</button>
+    </div>
+    {s.chronicle.length===0 && <div className="hint" style={{textAlign:'center',padding:'24px'}}>NO ENTRIES YET.</div>}
+    {s.chronicle.map(c=><div key={c.id} className="card" style={{marginBottom:'6px',position:'relative'}}>
+      <div className="hint" style={{fontSize:'10px',color:'var(--accent)'}}>{new Date(c.ts).toLocaleString()}</div>
+      <div style={{marginTop:'4px',whiteSpace:'pre-wrap',fontSize:'13px',lineHeight:1.5}}>{c.text}</div>
+      <button className="btn btn-sm btn-danger" style={{position:'absolute',top:'8px',right:'8px',padding:'2px 6px',fontSize:'9px'}} onClick={()=>removeChronicle(c.id)}>×</button>
+    </div>)}
+  </div>;
+}
+
+/* ===================== LINKS PAGE ===================== */
+function LinksPage(){
+  return <>
+    <div className="section">
+      <div className="eyebrow">EXTERNAL CONDUITS</div>
+      <h1 className="h1-display">CONNECTED <em>SYSTEMS</em></h1>
+      <p className="subtitle">Quick links to the tools that shape your real life — and a finance ledger for tracking the flow.</p>
+    </div>
+    <div className="section">
+      <div className="eyebrow" style={{marginBottom:'8px'}}>QUICK LINKS</div>
+      <QuickLinks/>
+    </div>
+    <FinanceTracker/>
+  </>;
+}
+
+function QuickLinks(){
+  const cats=[
+    {name:'COMMS',items:[{n:'Gmail',u:'https://mail.google.com'},{n:'LinkedIn',u:'https://linkedin.com'},{n:'Slack',u:'https://slack.com'}]},
+    {name:'PRODUCTIVITY',items:[{n:'Calendar',u:'https://calendar.google.com'},{n:'Drive',u:'https://drive.google.com'},{n:'Notion',u:'https://notion.so'},{n:'Todoist',u:'https://todoist.com'},{n:'Obsidian',u:'https://obsidian.md'}]},
+    {name:'FINANCE',items:[{n:'YNAB',u:'https://ynab.com'},{n:'Robinhood',u:'https://robinhood.com'},{n:'Coinbase',u:'https://coinbase.com'}]},
+    {name:'LIFE',items:[{n:'Spotify',u:'https://open.spotify.com'},{n:'MyFitnessPal',u:'https://myfitnesspal.com'},{n:'Duolingo',u:'https://duolingo.com'}]}
+  ];
+  return <div>
+    {cats.map(c=><div key={c.name} style={{marginBottom:'10px'}}>
+      <div className="font-tech" style={{fontSize:'10px',letterSpacing:'.18em',color:'var(--muted)',marginBottom:'5px'}}>{c.name}</div>
+      <div style={{display:'grid',gridTemplateColumns:'repeat(3,1fr)',gap:'6px'}}>
+        {c.items.map(i=><a key={i.n} href={i.u} target="_blank" rel="noopener noreferrer" className="card" style={{textAlign:'center',padding:'10px 6px',textDecoration:'none',color:'inherit'}}>
+          <div className="font-tech" style={{fontSize:'11px',color:'#fff',letterSpacing:'.1em'}}>{i.n}</div>
+          <div className="hint" style={{fontSize:'9px',color:'var(--accent)',marginTop:'2px'}}>OPEN ↗</div>
+        </a>)}
+      </div>
+    </div>)}
+  </div>;
+}
+
+function FinanceTracker(){
+  const {s,addFinanceEntry,removeFinanceEntry}=useContext(Ctx);
+  const [amount,setAmount]=useState('');
+  const [label,setLabel]=useState('');
+  const [type,setType]=useState('income');
+  const entries=s.finance.entries||[];
+  const month=new Date().toISOString().slice(0,7);
+  const monthEntries=entries.filter(e=>new Date(e.ts).toISOString().slice(0,7)===month);
+  const income=monthEntries.filter(e=>e.type==='income').reduce((a,e)=>a+e.amount,0);
+  const expense=monthEntries.filter(e=>e.type==='expense').reduce((a,e)=>a+e.amount,0);
+  const savings=monthEntries.filter(e=>e.type==='savings').reduce((a,e)=>a+e.amount,0);
+  const balance=income-expense;
+  const savingsRate=income>0?Math.round((savings/income)*100):0;
+  const submit=()=>{const n=parseFloat(amount);if(!n||!label.trim())return;addFinanceEntry({type,amount:n,label:label.trim()});setAmount('');setLabel('');};
+  return <div className="section">
+    <div className="eyebrow" style={{color:'var(--emerald)'}}>FINANCIAL CONTROL</div>
+    <h2 className="h1-display" style={{fontSize:'24px',marginBottom:'4px'}}><em style={{color:'var(--emerald)'}}>SMART</em> FINANCES</h2>
+    <div className="fin-grid">
+      <div className="fin-card income"><div className="l">▲ INCOME</div><div className="v">${fmt(income)}</div></div>
+      <div className="fin-card expense"><div className="l">▼ EXPENSES</div><div className="v">${fmt(expense)}</div></div>
+      <div className="fin-card balance"><div className="l">◆ BALANCE</div><div className="v">${fmt(balance)}</div></div>
+      <div className="fin-card savings"><div className="l">▣ SAVINGS</div><div className="v">{savingsRate}%</div></div>
+    </div>
+    <div className="card" style={{marginTop:'12px'}}>
+      <div className="eyebrow">LOG ENTRY</div>
+      <div style={{display:'grid',gridTemplateColumns:'1fr 1fr',gap:'6px',marginTop:'8px'}}>
+        <input className="input" type="number" placeholder="Amount" value={amount} onChange={e=>setAmount(e.target.value)}/>
+        <input className="input" placeholder="Label" value={label} onChange={e=>setLabel(e.target.value)}/>
+      </div>
+      <div className="diff-grid" style={{gridTemplateColumns:'repeat(3,1fr)',marginTop:'6px'}}>
+        {['income','expense','savings'].map(t=><div key={t} className={`diff-pick ${type===t?'active':''}`} onClick={()=>setType(t)}>{t.toUpperCase()}</div>)}
+      </div>
+      <button className="btn btn-primary" style={{marginTop:'8px',width:'100%'}} onClick={submit}>LOG</button>
+    </div>
+    {monthEntries.length>0 && <div className="card" style={{marginTop:'10px'}}>
+      <div className="eyebrow">RECENT ENTRIES</div>
+      {monthEntries.slice(0,8).map(e=><div key={e.id} style={{display:'flex',justifyContent:'space-between',alignItems:'center',padding:'6px 0',borderBottom:'1px solid var(--border)'}}>
+        <div><div style={{fontSize:'13px'}}>{e.label}</div><div className="hint" style={{fontSize:'10px'}}>{new Date(e.ts).toLocaleDateString()} · {e.type}</div></div>
+        <div style={{display:'flex',alignItems:'center',gap:'8px'}}>
+          <div className="font-tech" style={{color:e.type==='income'?'var(--emerald)':e.type==='expense'?'var(--rose)':'var(--purple)',fontWeight:700}}>{e.type==='expense'?'-':'+'}${fmt(e.amount)}</div>
+          <button className="btn btn-sm btn-danger" style={{padding:'2px 5px',fontSize:'9px'}} onClick={()=>removeFinanceEntry(e.id)}>×</button>
+        </div>
+      </div>)}
+    </div>}
+  </div>;
+}
+
+/* ===================== MODALS ===================== */
+function ModalHost({type,ctx,close}){
+  if(type.type==='profile')return <ProfileModal close={close}/>;
+  if(type.type==='apikey')return <ApiKeyModal close={close}/>;
+  if(type.type==='newquest')return <NewQuestModal close={close}/>;
+  return null;
+}
+
+function ProfileModal({close}){
+  const {s,setS,setTheme}=useContext(Ctx);
+  const [tab,setTab]=useState('identity');
+  const [name,setName]=useState(s.profile.name);
+  const [handle,setHandle]=useState(s.profile.handle);
+  const [avatar,setAvatar]=useState(s.profile.avatar);
+  const [photo,setPhoto]=useState(s.profile.photo);
+  const photoRef=useRef();
+  const handlePhoto=e=>{const f=e.target.files?.[0];if(!f)return;const r=new FileReader();r.onload=()=>setPhoto(r.result);r.readAsDataURL(f);};
+  const save=()=>{setS(p=>({...p,profile:{...p.profile,name,handle:handle.replace(/[^a-zA-Z0-9_]/g,'').toLowerCase(),avatar,photo}}));close();};
+  return <div className="modal-bg" onClick={close}><div className="modal" onClick={e=>e.stopPropagation()}>
+    <button className="modal-close" onClick={close}>×</button>
+    <div className="eyebrow">BEARER PROFILE</div>
+    <h2>Identity</h2>
+    <div className="tabs" style={{margin:'10px 0'}}>
+      {['identity','avatar','theme','save'].map(t=><button key={t} className={`tab ${tab===t?'active':''}`} onClick={()=>setTab(t)}>{t}</button>)}
+    </div>
+    {tab==='identity' && <div>
+      <label>Display Name</label><input className="input" value={name} onChange={e=>setName(e.target.value)} maxLength={24}/>
+      <div style={{height:'8px'}}/>
+      <label>@Handle</label><input className="input" value={handle} onChange={e=>setHandle(e.target.value)} maxLength={20}/>
+      <div style={{height:'10px'}}/>
+      <button className="btn btn-primary" onClick={save} style={{width:'100%'}}>SAVE</button>
+    </div>}
+    {tab==='avatar' && <div>
+      <div style={{display:'grid',gridTemplateColumns:'repeat(4,1fr)',gap:'8px'}}>
+        {AVATAR_IDS.map(id=><div key={id} onClick={()=>{setAvatar(id);setPhoto(null);}} style={{cursor:'pointer',border:avatar===id&&!photo?'2px solid var(--accent)':'1px solid var(--border)',borderRadius:'8px',padding:'4px',background:'rgba(0,0,0,.4)'}}><Avatar id={id} size={50}/></div>)}
+      </div>
+      <div style={{marginTop:'10px'}}>
+        <input ref={photoRef} type="file" accept="image/*" onChange={handlePhoto} style={{display:'none'}}/>
+        <button className="btn btn-sm" onClick={()=>photoRef.current?.click()}>UPLOAD PHOTO</button>
+        {photo && <button className="btn btn-sm btn-danger" style={{marginLeft:'6px'}} onClick={()=>setPhoto(null)}>REMOVE</button>}
+      </div>
+      <button className="btn btn-primary" onClick={save} style={{width:'100%',marginTop:'10px'}}>SAVE</button>
+    </div>}
+    {tab==='theme' && <div>
+      <div className="theme-grid">
+        {THEMES.map(t=>{const unlocked=s.unlockedThemes.includes(t.id);return <div key={t.id} className={`theme-tile ${s.profile.theme===t.id?'active':''}`} onClick={()=>unlocked&&setTheme(t.id)} style={{opacity:unlocked?1:.4,cursor:unlocked?'pointer':'not-allowed'}}>
+          <div className="theme-swatch" style={{background:t.swatch}}/>
+          <div className="font-tech" style={{fontSize:'11px',color:'#fff'}}>{t.name}</div>
+          {!unlocked && <div className="hint" style={{fontSize:'9px',color:'var(--muted)'}}>LOCKED</div>}
+        </div>;})}
+      </div>
+    </div>}
+    {tab==='save' && <SaveControls close={close}/>}
+  </div></div>;
+}
+
+function SaveControls({close}){
+  const {exportSave,importSave,shareCode,wipeSave}=useContext(Ctx);
+  const fileRef=useRef();
+  const [copied,setCopied]=useState(false);
+  const copy=async()=>{try{await navigator.clipboard.writeText(shareCode());setCopied(true);setTimeout(()=>setCopied(false),1500);}catch(e){}};
+  return <div>
+    <button className="btn" style={{width:'100%',marginBottom:'6px'}} onClick={exportSave}>EXPORT JSON SAVE</button>
+    <input ref={fileRef} type="file" accept="application/json" style={{display:'none'}} onChange={e=>e.target.files?.[0]&&importSave(e.target.files[0])}/>
+    <button className="btn" style={{width:'100%',marginBottom:'6px'}} onClick={()=>fileRef.current?.click()}>IMPORT JSON SAVE</button>
+    <button className="btn" style={{width:'100%',marginBottom:'6px'}} onClick={copy}>{copied?'✓ COPIED':'COPY SHARE CODE'}</button>
+    <button className="btn btn-danger" style={{width:'100%',marginTop:'6px'}} onClick={wipeSave}>WIPE PROGRESS</button>
+    <div className="hint" style={{marginTop:'10px',fontSize:'10px'}}>Saves are stored in your browser. Export regularly. Share code includes profile/level/titles only.</div>
+  </div>;
+}
+
+function ApiKeyModal({close}){
+  const {s,setApiKey}=useContext(Ctx);
+  const [k,setK]=useState(s.apiKey||'');
+  return <div className="modal-bg" onClick={close}><div className="modal" onClick={e=>e.stopPropagation()}>
+    <button className="modal-close" onClick={close}>×</button>
+    <div className="eyebrow">CHANNEL CONFIGURATION</div>
+    <h2>Anthropic API Key</h2>
+    <p className="hint" style={{marginTop:'6px'}}>Your key powers The Architect. It's saved only in your browser's localStorage — never sent anywhere except directly to Anthropic.</p>
+    <input className="input" type="password" placeholder="sk-ant-…" value={k} onChange={e=>setK(e.target.value)} style={{marginTop:'10px'}}/>
+    <div style={{display:'flex',gap:'6px',marginTop:'10px'}}>
+      <button className="btn" onClick={()=>{setApiKey('');close();}}>CLEAR</button>
+      <button className="btn btn-primary" style={{flex:1}} onClick={()=>{setApiKey(k);close();}}>SAVE KEY</button>
+    </div>
+    <div className="hint" style={{marginTop:'10px',fontSize:'10px'}}>Get a key at console.anthropic.com. Pay-as-you-go — typical Architect message costs less than a cent.</div>
+  </div></div>;
+}
+
+const QUEST_SYMS=['◈','⚔','❋','✦','◉','▦','☀','≈','♪','♛','⚒','☄','✚','❤','∞','☉','♭','▣','⬢','◐','◑','⌬','◊'];
+
+function NewQuestModal({close}){
+  const {addQuest}=useContext(Ctx);
+  const [name,setName]=useState('');
+  const [sym,setSym]=useState('◈');
+  const [attr,setAttr]=useState('STR');
+  const [diff,setDiff]=useState('D');
+  const [type,setType]=useState('daily');
+  const save=()=>{if(!name.trim())return;addQuest({name:name.trim(),sym,attr,diff,type});close();};
+  return <div className="modal-bg" onClick={close}><div className="modal" onClick={e=>e.stopPropagation()}>
+    <button className="modal-close" onClick={close}>×</button>
+    <div className="eyebrow">QUEST FORGE</div>
+    <h2>New Quest</h2>
+    <label style={{marginTop:'10px'}}>Quest Name</label>
+    <input className="input" value={name} onChange={e=>setName(e.target.value)} placeholder="Meditate for 10 minutes" maxLength={60}/>
+    <label style={{marginTop:'8px'}}>Symbol</label>
+    <div style={{display:'grid',gridTemplateColumns:'repeat(8,1fr)',gap:'4px'}}>
+      {QUEST_SYMS.map(x=><div key={x} onClick={()=>setSym(x)} className="qsym" style={{cursor:'pointer',border:sym===x?'1px solid var(--accent)':'1px solid var(--border)',background:sym===x?'var(--accent-soft)':'rgba(0,0,0,.3)'}}>{x}</div>)}
+    </div>
+    <label style={{marginTop:'8px'}}>Attribute</label>
+    <div className="diff-grid">
+      {ATTRS.map(a=><div key={a} className={`diff-pick ${attr===a?'active':''}`} onClick={()=>setAttr(a)}>{a}</div>)}
+    </div>
+    <label style={{marginTop:'8px'}}>Difficulty (XP)</label>
+    <div className="diff-grid">
+      {DIFF_LIST.map(d=><div key={d} className={`diff-pick ${diff===d?'active':''}`} onClick={()=>setDiff(d)} style={{color:diff===d?undefined:`var(--rank-${d})`,borderColor:diff===d?undefined:`var(--rank-${d})`}}>{d} · {DIFF_XP[d]}</div>)}
+    </div>
+    <label style={{marginTop:'8px'}}>Type</label>
+    <div className="diff-grid" style={{gridTemplateColumns:'repeat(3,1fr)'}}>
+      {['daily','weekly','custom'].map(t=><div key={t} className={`diff-pick ${type===t?'active':''}`} onClick={()=>setType(t)}>{t.toUpperCase()}</div>)}
+    </div>
+    <button className="btn btn-primary" onClick={save} style={{width:'100%',marginTop:'12px'}}>FORGE QUEST</button>
+  </div></div>;
+}
+
+/* ===================== RENDER ===================== */
+ReactDOM.createRoot(document.getElementById('root')).render(<App/>);
+</script>
+</body>
+</html>
